@@ -1,0 +1,334 @@
+.matching-pairtris-game {
+  width: 100%;
+}
+
+.pairtris-card {
+  display: grid;
+  gap: 18px;
+}
+
+/* ===== 基本文 ===== */
+
+.pairtris-lead {
+  margin: 0;
+  color: #cbd5e1;
+  font-weight: 800;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ===== ステータス ===== */
+
+.pairtris-status-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pairtris-status-grid > div {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.055);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.pairtris-status-grid span {
+  color: #94a3b8;
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.pairtris-status-grid strong {
+  color: #f8fafc;
+  font-size: 1.2rem;
+}
+
+/* ===== お題 ===== */
+
+.pairtris-topic-box {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at top, rgba(56, 189, 248, 0.17), transparent 62%),
+    rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+}
+
+.pairtris-topic-box span {
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #111827;
+  background: linear-gradient(135deg, #facc15, #fb923c);
+  font-size: 0.72rem;
+  font-weight: 1000;
+}
+
+.pairtris-topic-box strong {
+  color: #e0f2fe;
+  font-size: 1.12rem;
+  line-height: 1.55;
+}
+
+/* ===== 入力 ===== */
+
+.pairtris-answer-field {
+  display: grid;
+  gap: 8px;
+}
+
+.pairtris-answer-field span {
+  color: #cbd5e1;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.pairtris-answer-field input {
+  width: 100%;
+  min-height: 54px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  border: 2px solid rgba(255,255,255,0.09);
+  background: rgba(255,255,255,0.06);
+  color: #f8fafc;
+  font-size: 1rem;
+  font-weight: 900;
+  outline: none;
+}
+
+.pairtris-answer-field input:focus {
+  border-color: rgba(250, 204, 21, 0.72);
+  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.12);
+}
+
+.pairtris-answer-field input::placeholder {
+  color: rgba(226,232,240,0.45);
+}
+
+/* ===== 回答グループ ===== */
+
+.pairtris-group-list {
+  display: grid;
+  gap: 12px;
+}
+
+.pairtris-group-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 15px;
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.075), rgba(255,255,255,0.035));
+  border: 1px solid rgba(255,255,255,0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    0 12px 24px rgba(0,0,0,0.16);
+}
+
+.pairtris-group-card div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pairtris-group-card strong {
+  color: #f8fafc;
+  font-size: 1.08rem;
+  overflow-wrap: anywhere;
+}
+
+.pairtris-group-card span {
+  color: #bfdbfe;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.pairtris-group-card em {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  min-width: 58px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  color: #111827;
+  background: linear-gradient(135deg, #facc15, #fb923c);
+  font-style: normal;
+  font-weight: 1000;
+}
+
+.pairtris-group-card small {
+  grid-column: 1 / -1;
+  color: #cbd5e1;
+  line-height: 1.5;
+  font-weight: 800;
+}
+
+/* ===== スコア ===== */
+
+.pairtris-score-list {
+  display: grid;
+  gap: 10px;
+}
+
+.pairtris-score-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 17px;
+  background: rgba(255,255,255,0.055);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.pairtris-score-row span {
+  padding: 5px 9px;
+  border-radius: 999px;
+  color: #111827;
+  background: linear-gradient(135deg, #facc15, #fb923c);
+  font-size: 0.76rem;
+  font-weight: 1000;
+  white-space: nowrap;
+}
+
+.pairtris-score-row strong {
+  min-width: 0;
+  color: #f8fafc;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pairtris-score-row em {
+  color: #bfdbfe;
+  font-style: normal;
+  font-weight: 1000;
+  white-space: nowrap;
+}
+
+/* ===== 優勝 ===== */
+
+.pairtris-winner-box {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 18px;
+  border-radius: 24px;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, rgba(250, 204, 21, 0.22), transparent 62%),
+    rgba(250, 204, 21, 0.09);
+  border: 1px solid rgba(250, 204, 21, 0.32);
+  box-shadow: 0 16px 34px rgba(0,0,0,0.2);
+}
+
+.pairtris-winner-box span {
+  color: #facc15;
+  font-size: 0.82rem;
+  font-weight: 1000;
+  letter-spacing: 0.15em;
+}
+
+.pairtris-winner-box strong {
+  color: #fef3c7;
+  font-size: clamp(1.3rem, 7vw, 2.1rem);
+  line-height: 1.25;
+}
+
+.pairtris-winner-box p {
+  margin: 0;
+  color: #bfdbfe;
+  font-size: 1.1rem;
+  font-weight: 1000;
+}
+
+/* ===== 演出 ===== */
+
+.pairtris-handoff-card,
+.pairtris-final-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.pairtris-handoff-card::before,
+.pairtris-final-card::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(250,204,21,0.13), transparent 24%),
+    radial-gradient(circle at 80% 10%, rgba(56,189,248,0.12), transparent 26%),
+    radial-gradient(circle at 50% 85%, rgba(168,85,247,0.12), transparent 30%);
+}
+
+.pairtris-handoff-card > *,
+.pairtris-final-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== スマホ ===== */
+
+@media (max-width: 520px) {
+  .pairtris-card {
+    gap: 15px;
+  }
+
+  .pairtris-status-grid {
+    gap: 8px;
+  }
+
+  .pairtris-status-grid > div {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .pairtris-topic-box {
+    padding: 14px;
+    border-radius: 19px;
+  }
+
+  .pairtris-topic-box strong {
+    font-size: 1rem;
+  }
+
+  .pairtris-group-card {
+    padding: 13px;
+    border-radius: 17px;
+  }
+
+  .pairtris-score-row {
+    padding: 12px;
+    border-radius: 15px;
+  }
+}
+
+.pairtris-option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pairtris-option-card {
+  min-height: 68px;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.06);
+  color: #f8fafc;
+  font-size: 1rem;
+  font-weight: 1000;
+}
+
+.pairtris-option-card.selected {
+  color: #111827;
+  background: linear-gradient(135deg, #facc15, #fb923c);
+  box-shadow: 0 0 0 4px rgba(250,204,21,0.16);
+}

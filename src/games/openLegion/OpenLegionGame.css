@@ -1,0 +1,650 @@
+.open-legion-game {
+  width: 100%;
+}
+
+/* ===== 先攻選択 ===== */
+
+.open-legion-start-panel {
+  border-radius: 24px;
+  padding: 18px;
+  background:
+    radial-gradient(circle at top left, rgba(34, 197, 94, 0.20), transparent 42%),
+    radial-gradient(circle at bottom right, rgba(245, 158, 11, 0.14), transparent 48%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(6, 78, 59, 0.36));
+  border: 1px solid rgba(34, 197, 94, 0.38);
+  box-shadow:
+    0 18px 38px rgba(0,0,0,0.28),
+    inset 0 0 0 1px rgba(255,255,255,0.04);
+  display: grid;
+  gap: 14px;
+}
+
+.open-legion-start-panel h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 8vw, 2.8rem);
+}
+
+.open-legion-start-panel p {
+  margin: 0;
+  color: #d1fae5;
+  line-height: 1.6;
+}
+
+.open-legion-start-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.open-legion-start-actions button {
+  min-height: 54px;
+  border-radius: 16px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  border: none;
+  box-shadow:
+    0 10px 22px rgba(0,0,0,0.22),
+    inset 0 1px 0 rgba(255,255,255,0.18);
+}
+
+.open-legion-start-actions button:nth-child(1) {
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  color: #111827;
+}
+
+.open-legion-start-actions button:nth-child(2) {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  color: #f8fafc;
+}
+
+.open-legion-start-actions button:nth-child(3) {
+  background: linear-gradient(135deg, #14b8a6, #2563eb);
+  color: #f8fafc;
+}
+
+.open-legion-start-result {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.38);
+  color: #bbf7d0;
+  font-weight: 900;
+  text-align: center;
+}
+
+/* ===== 全体テーブル ===== */
+
+.open-legion-table {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  gap: 7px;
+  background:
+    radial-gradient(circle at center, rgba(34, 197, 94, 0.12), transparent 42%),
+    linear-gradient(180deg, #071018 0%, #0f172a 100%);
+  padding: 7px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* ===== プレイヤーエリア ===== */
+
+.open-legion-player {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.025));
+  border: 1px solid rgba(255,255,255,0.08);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.open-legion-player.current {
+  background:
+    radial-gradient(circle at top, rgba(34, 197, 94, 0.16), transparent 46%),
+    rgba(34, 197, 94, 0.08);
+  border-color: rgba(245, 158, 11, 0.82);
+  box-shadow:
+    0 0 0 2px rgba(245, 158, 11, 0.13),
+    0 0 28px rgba(34, 197, 94, 0.24),
+    inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+.open-legion-player.top {
+  transform: rotate(180deg);
+}
+
+.open-legion-player.top.current {
+  transform: rotate(180deg);
+}
+
+.open-legion-player-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+
+.open-legion-player-header strong {
+  color: #f8fafc;
+  font-size: 0.94rem;
+}
+
+.open-legion-player-header span {
+  color: #cbd5e1;
+  font-size: 0.74rem;
+}
+
+.open-legion-player.current .open-legion-player-header span {
+  color: #fcd34d;
+  font-weight: 900;
+}
+
+/* ===== 手札 ===== */
+
+.open-legion-hand-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 3px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.open-legion-hand-row::-webkit-scrollbar {
+  display: none;
+}
+
+.open-legion-hand-button {
+  flex: 0 0 64px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  transition:
+    transform 0.16s ease,
+    filter 0.16s ease,
+    opacity 0.16s ease;
+}
+
+.open-legion-hand-button:disabled {
+  opacity: 0.62;
+}
+
+.open-legion-hand-button:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.open-legion-hand-button.selected {
+  transform: translateY(-4px);
+  filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.75));
+}
+
+/* ===== 中央 ===== */
+
+.open-legion-center {
+  display: grid;
+  gap: 6px;
+  align-content: center;
+}
+
+.open-legion-affinity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(6, 78, 59, 0.28));
+  border: 1px solid rgba(34, 197, 94, 0.22);
+
+  padding: 7px 9px;
+
+  text-align: center;
+  color: #fcd34d;
+  font-weight: 900;
+  font-size: 0.8rem;
+
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.03),
+    0 8px 18px rgba(0,0,0,0.18);
+}
+
+.open-legion-affinity.flipped {
+  transform: rotate(180deg);
+}
+
+.open-legion-affinity-text {
+  flex: 1;
+  min-width: 0;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  text-align: center;
+}
+
+.open-legion-action-count {
+  flex-shrink: 0;
+
+  padding: 3px 10px;
+  border-radius: 999px;
+
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+
+  color: #fcd34d;
+  font-size: 0.72rem;
+  font-weight: 1000;
+}
+
+.open-legion-pass-btn {
+  flex-shrink: 0;
+
+  min-height: 30px;
+  padding: 0 12px;
+
+  border-radius: 999px;
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: #f8fafc;
+
+  font-weight: 1000;
+  border: none;
+}
+
+.open-legion-pass-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+/* ===== 盤面 ===== */
+
+.open-legion-board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  padding: 6px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at center, rgba(74, 222, 128, 0.12), transparent 58%),
+    linear-gradient(135deg, #15803d, #166534);
+  border: 2px solid rgba(74, 222, 128, 0.38);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.08),
+    inset 0 0 30px rgba(0,0,0,0.16),
+    0 14px 28px rgba(0,0,0,0.22);
+}
+
+.open-legion-cell {
+  position: relative;
+  aspect-ratio: 1 / 1.12;
+  border-radius: 11px;
+  background:
+    radial-gradient(circle at top, rgba(255,255,255,0.10), transparent 48%),
+    linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.028));
+  border: 1px solid rgba(187, 247, 208, 0.18);
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  min-width: 0;
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    border-color 0.14s ease,
+    background 0.14s ease;
+}
+
+.open-legion-cell:active {
+  transform: scale(0.97);
+}
+
+.open-legion-cell.selected {
+  outline: 2px solid rgba(245, 158, 11, 0.95);
+  box-shadow:
+    0 0 0 3px rgba(245, 158, 11, 0.18),
+    0 0 18px rgba(245, 158, 11, 0.34);
+}
+
+.open-legion-cell.summon-target {
+  border-color: rgba(74, 222, 128, 0.9);
+  background:
+    radial-gradient(circle at center, rgba(74, 222, 128, 0.22), transparent 58%),
+    rgba(34, 197, 94, 0.08);
+  box-shadow:
+    inset 0 0 0 1px rgba(187, 247, 208, 0.24),
+    0 0 18px rgba(34, 197, 94, 0.2);
+}
+
+.open-legion-cell.move-target {
+  border-color: rgba(56, 189, 248, 0.88);
+  background:
+    radial-gradient(circle at center, rgba(56, 189, 248, 0.22), transparent 58%),
+    rgba(56, 189, 248, 0.08);
+  box-shadow:
+    inset 0 0 0 1px rgba(186, 230, 253, 0.24),
+    0 0 18px rgba(56, 189, 248, 0.18);
+}
+
+.open-legion-cell.occupied {
+  border-color: rgba(245, 158, 11, 0.82);
+  background:
+    radial-gradient(circle at top, rgba(245, 158, 11, 0.18), transparent 52%),
+    rgba(245, 158, 11, 0.08);
+}
+
+.open-legion-empty {
+  color: rgba(187, 247, 208, 0.32);
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.open-legion-flag {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  z-index: 3;
+  font-size: 0.82rem;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45));
+}
+
+/* ===== カード ===== */
+
+.open-legion-card {
+  position: relative;
+  width: 64px;
+  max-width: 100%;
+  aspect-ratio: 5 / 7;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #ffffff, #e5e7eb);
+  color: #111827;
+  border: 2px solid rgba(255,255,255,0.55);
+  box-shadow:
+    0 8px 18px rgba(0,0,0,0.22),
+    inset 0 0 0 1px rgba(15, 23, 42, 0.12);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.open-legion-card.red {
+  color: #dc2626;
+}
+
+.open-legion-card.black {
+  color: #111827;
+}
+
+.open-legion-card.player-2-card,
+.open-legion-cell .open-legion-card.player-2-card {
+  transform: rotate(180deg);
+}
+
+.open-legion-corner {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.open-legion-corner.top {
+  top: 4px;
+  left: 4px;
+}
+
+.open-legion-corner.bottom {
+  right: 4px;
+  bottom: 4px;
+  transform: rotate(180deg);
+}
+
+.open-legion-corner strong {
+  font-size: 0.52rem;
+}
+
+.open-legion-corner span {
+  font-size: 0.5rem;
+}
+
+.open-legion-card-main {
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  line-height: 1;
+}
+
+.open-legion-card-main strong {
+  font-size: 1.12rem;
+}
+
+.open-legion-card-main span {
+  font-size: 0.92rem;
+}
+
+.open-legion-cell .open-legion-card {
+  width: min(100%, 46px);
+  border-radius: 8px;
+}
+
+.open-legion-cell .open-legion-card-main strong {
+  font-size: 0.76rem;
+}
+
+.open-legion-cell .open-legion-card-main span {
+  font-size: 0.62rem;
+}
+
+.open-legion-cell .open-legion-corner strong {
+  font-size: 0.34rem;
+}
+
+.open-legion-cell .open-legion-corner span {
+  font-size: 0.32rem;
+}
+
+/* ===== スマホ調整 ===== */
+
+@media (max-width: 520px) {
+  .open-legion-table {
+    min-height: 100dvh;
+    grid-template-rows: auto auto auto;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+  }
+
+  .open-legion-player {
+    gap: 4px;
+    padding: 5px;
+    border-radius: 13px;
+  }
+
+  .open-legion-player-header {
+    gap: 5px;
+  }
+
+  .open-legion-player-header strong {
+    font-size: 0.82rem;
+  }
+
+  .open-legion-player-header span {
+    font-size: 0.62rem;
+  }
+
+  .open-legion-hand-row {
+    gap: 4px;
+    padding-bottom: 1px;
+  }
+
+  .open-legion-hand-button {
+    flex: 0 0 50px;
+  }
+
+  .open-legion-hand-button.selected {
+    transform: translateY(-3px);
+  }
+
+  .open-legion-card {
+    width: 50px;
+    border-radius: 8px;
+    border-width: 1.5px;
+  }
+
+  .open-legion-corner.top {
+    top: 3px;
+    left: 3px;
+  }
+
+  .open-legion-corner.bottom {
+    right: 3px;
+    bottom: 3px;
+  }
+
+  .open-legion-corner strong {
+    font-size: 0.42rem;
+  }
+
+  .open-legion-corner span {
+    font-size: 0.4rem;
+  }
+
+  .open-legion-card-main strong {
+    font-size: 0.86rem;
+  }
+
+  .open-legion-card-main span {
+    font-size: 0.7rem;
+  }
+
+  .open-legion-center {
+    gap: 4px;
+  }
+
+  .open-legion-affinity {
+    padding: 5px 6px;
+    border-radius: 11px;
+    font-size: 0.66rem;
+    gap: 5px;
+  }
+
+  .open-legion-pass-btn {
+    min-height: 27px;
+    padding: 0 8px;
+    font-size: 0.72rem;
+  }
+
+  .open-legion-board {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+    padding: 4px;
+    border-radius: 15px;
+  }
+
+  .open-legion-cell {
+    border-radius: 7px;
+    padding: 2px;
+    aspect-ratio: 1 / 1.08;
+  }
+
+  .open-legion-empty {
+    font-size: 0.9rem;
+  }
+
+  .open-legion-flag {
+    top: 1px;
+    right: 2px;
+    font-size: 0.64rem;
+  }
+
+  .open-legion-cell .open-legion-card {
+    width: min(100%, 36px);
+    border-radius: 6px;
+  }
+
+  .open-legion-cell .open-legion-card-main strong {
+    font-size: 0.62rem;
+  }
+
+  .open-legion-cell .open-legion-card-main span {
+    font-size: 0.52rem;
+  }
+
+  .open-legion-cell .open-legion-corner strong {
+    font-size: 0.28rem;
+  }
+
+  .open-legion-cell .open-legion-corner span {
+    font-size: 0.26rem;
+  }
+}
+
+@media (max-height: 760px) {
+  .open-legion-table {
+    gap: 3px;
+    padding: 4px;
+  }
+
+  .open-legion-player {
+    gap: 3px;
+    padding: 4px;
+  }
+
+  .open-legion-hand-button {
+    flex-basis: 46px;
+  }
+
+  .open-legion-card {
+    width: 46px;
+  }
+
+  .open-legion-board {
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .open-legion-cell .open-legion-card {
+    width: min(100%, 32px);
+  }
+
+  .open-legion-affinity {
+    gap: 5px;
+    padding: 5px 6px;
+    border-radius: 11px;
+    font-size: 0.66rem;
+  }
+
+  .open-legion-action-count {
+    font-size: 0.56rem;
+    padding: 2px 7px;
+  }
+
+  .open-legion-pass-btn {
+    min-height: 27px;
+    padding: 0 8px;
+    font-size: 0.68rem;
+  }
+}
+
+.open-legion-result-board{
+
+    display:grid;
+
+    grid-template-columns:repeat(5,70px);
+
+    gap:8px;
+
+    justify-content:center;
+
+    margin:20px auto;
+
+}
+
+.open-legion-result-board .open-legion-cell{
+
+    pointer-events:none;
+
+}

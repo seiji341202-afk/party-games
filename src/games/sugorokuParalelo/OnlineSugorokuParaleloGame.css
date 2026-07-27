@@ -1,0 +1,420 @@
+.paralelo-game {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.paralelo-card {
+  width: min(100%, 900px);
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top left, rgba(59,130,246,.12), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(34,197,94,.12), transparent 35%),
+    rgba(15,23,42,.96);
+  border: 1px solid rgba(255,255,255,.08);
+  color: #f8fafc;
+  box-shadow: 0 20px 50px rgba(0,0,0,.35);
+}
+
+.paralelo-board-card {
+  width: 100%;
+  max-width: 900px;
+  display: grid;
+  gap: 18px;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  overflow-y: auto;
+}
+
+.paralelo-eyebrow {
+  margin: 0;
+  color: #facc15;
+  font-size: .8rem;
+  letter-spacing: .15em;
+  font-weight: 700;
+}
+
+.paralelo-card h2 {
+  margin: 0;
+  text-align: center;
+}
+
+.paralelo-message {
+  text-align: center;
+  color: #cbd5e1;
+}
+
+/* ルール画像 */
+
+.paralelo-rule-box {
+  display: grid;
+  gap: 12px;
+}
+
+.paralelo-rule-box span {
+  font-weight: 700;
+}
+
+.paralelo-rule-box img {
+  width: 100%;
+  border-radius: 18px;
+  border: 2px solid rgba(255,255,255,.08);
+}
+
+/* プレイヤー一覧 */
+
+.paralelo-player-list {
+  display: grid;
+  gap: 10px;
+}
+
+.paralelo-player-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.05);
+}
+
+.paralelo-player-name-with-pin {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.paralelo-mini-pin {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+}
+
+.paralelo-mini-pin.red { background: #ef4444; }
+.paralelo-mini-pin.blue { background: #3b82f6; }
+.paralelo-mini-pin.green { background: #22c55e; }
+.paralelo-mini-pin.yellow { background: #eab308; }
+.paralelo-mini-pin.purple { background: #8b5cf6; }
+.paralelo-mini-pin.pink { background: #ec4899; }
+.paralelo-mini-pin.cyan { background: #06b6d4; }
+.paralelo-mini-pin.orange { background: #f97316; }
+
+/* マップ */
+
+.paralelo-map-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.paralelo-map-image {
+  width: 100%;
+  display: block;
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+}
+
+.paralelo-map-pin {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: .9rem;
+  font-weight: 800;
+  color: #fff;
+  border: 3px solid #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,.35);
+  transition: .2s;
+  z-index: 20;
+}
+
+.paralelo-map-pin.active {
+  transform: translate(-50%,-100%) scale(1.15) !important;
+  box-shadow: 0 0 0 5px rgba(250,204,21,.55);
+}
+
+.paralelo-map-pin.red { background: #ef4444; }
+.paralelo-map-pin.blue { background: #3b82f6; }
+.paralelo-map-pin.green { background: #22c55e; }
+.paralelo-map-pin.yellow { background: #eab308; color: #111827; }
+.paralelo-map-pin.purple { background: #8b5cf6; }
+.paralelo-map-pin.pink { background: #ec4899; }
+.paralelo-map-pin.cyan { background: #06b6d4; }
+.paralelo-map-pin.orange { background: #f97316; }
+
+/* ターン */
+
+.paralelo-turn-box {
+  display: grid;
+  gap: 12px;
+  text-align: center;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.05);
+}
+
+.paralelo-turn-box p {
+  margin: 0;
+  color: #e2e8f0;
+}
+
+/* サイコロ操作 */
+
+.paralelo-dice-control {
+  width: min(100%, 360px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.paralelo-dice-mode {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin: 0;
+}
+
+.paralelo-dice-mode button {
+  min-height: 46px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 14px;
+  background: rgba(255,255,255,.08);
+  color: #f8fafc;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.paralelo-dice-mode button.active {
+  background: #facc15;
+  color: #111827;
+}
+
+.paralelo-dice-mode button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.paralelo-dice {
+  width: 100%;
+  height: 100%;
+  min-height: 154px;
+  margin: auto;
+  border: none;
+  border-radius: 24px;
+  background: linear-gradient(145deg,#ffffff,#dbeafe);
+  color: #111827;
+  font-size: 2.2rem;
+  font-weight: 1000;
+  cursor: pointer;
+  box-shadow:
+    inset 0 -6px 0 rgba(15,23,42,.12),
+    0 12px 28px rgba(0,0,0,.25);
+  transition: .2s;
+}
+
+.paralelo-dice:hover {
+  transform: scale(1.03);
+}
+
+.paralelo-dice.rolling {
+  animation: roll .12s infinite;
+}
+
+@keyframes roll {
+  0% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+  100% { transform: rotate(-8deg); }
+}
+
+/* ボタン */
+
+.paralelo-primary-btn {
+  border: none;
+  cursor: pointer;
+  border-radius: 16px;
+  padding: 14px;
+  font-weight: 700;
+  font-size: 1rem;
+  background: #2563eb;
+  color: #fff;
+}
+
+.paralelo-primary-btn:hover {
+  background: #1d4ed8;
+}
+
+/* スコア */
+
+.paralelo-score-list {
+  display: grid;
+  gap: 10px;
+}
+
+.paralelo-score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.05);
+}
+
+.paralelo-score-row strong {
+  color: #facc15;
+}
+
+/* 秘密指令 */
+
+.paralelo-my-missions {
+  display: grid;
+  gap: 12px;
+}
+
+.paralelo-my-missions h3 {
+  margin: 0;
+}
+
+.paralelo-mission {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #1e293b;
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.paralelo-mission strong {
+  color: #fff;
+}
+
+.paralelo-mission small {
+  color: #cbd5e1;
+}
+
+.paralelo-mission span {
+  color: #facc15;
+  font-weight: 700;
+}
+
+.paralelo-mission.completed {
+  background: #14532d;
+}
+
+.paralelo-mission.completed span {
+  color: #4ade80;
+}
+
+/* ログ */
+
+.paralelo-log {
+  display: grid;
+  gap: 10px;
+}
+
+.paralelo-log h3 {
+  margin: 0;
+}
+
+.paralelo-log p {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.05);
+  color: #e2e8f0;
+}
+
+/* 最終結果 */
+
+.paralelo-winner-box {
+  display: grid;
+  gap: 6px;
+  text-align: center;
+  padding: 22px;
+  border-radius: 18px;
+  background: #1d4ed8;
+}
+
+.paralelo-winner-box strong {
+  font-size: 1.6rem;
+  color: #fff;
+}
+
+/* スマホ */
+
+@media (max-width: 640px) {
+  .paralelo-game {
+    padding: 10px;
+  }
+
+  .paralelo-card {
+    padding: 18px;
+  }
+
+  .paralelo-map-pin {
+    width: 28px;
+    height: 28px;
+    font-size: .75rem;
+  }
+
+  .paralelo-score-row {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .paralelo-dice-control {
+    grid-template-columns: 86px 1fr;
+    gap: 10px;
+  }
+
+  .paralelo-dice-mode button {
+    min-height: 44px;
+    font-size: .9rem;
+  }
+
+  .paralelo-dice {
+    min-height: 148px;
+  }
+}
+
+/* ルール画像 */
+
+.paralelo-rule-box {
+  display: block;
+  width: calc(100% + 48px);
+  margin: 0 -24px 20px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.paralelo-rule-box span {
+  display: none;
+}
+
+.paralelo-rule-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .paralelo-rule-box {
+    width: calc(100% + 36px);
+    margin: 0 -18px 18px;
+  }
+}

@@ -1,0 +1,71 @@
+.online-home {
+  width: 100%;
+}
+
+.online-home-card {
+  display: grid;
+  gap: 18px;
+  padding: 20px;
+  border-radius: 24px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.035)),
+    rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  box-shadow: 0 18px 42px rgba(0,0,0,0.28);
+}
+
+.online-home-card h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 7vw, 2.4rem);
+}
+
+.online-play-style-btn {
+  min-height: 90px;
+  border: 0;
+  border-radius: 22px;
+  padding: 18px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  transition: transform 0.14s ease, filter 0.14s ease;
+  box-shadow:
+    0 16px 34px rgba(0,0,0,0.26),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+.online-play-style-btn:active {
+  transform: scale(0.97);
+}
+
+.online-play-style-btn.single {
+  color: #111827;
+  background:
+    radial-gradient(circle at top left, rgba(255,255,255,0.34), transparent 34%),
+    linear-gradient(135deg, #facc15, #fb923c);
+}
+
+.online-play-style-btn.multi {
+  color: white;
+  background:
+    radial-gradient(circle at top left, rgba(255,255,255,0.28), transparent 34%),
+    linear-gradient(135deg, #38bdf8, #2563eb);
+}
+
+.online-home-note {
+  margin: 0;
+  color: #facc15;
+  text-align: center;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+@media (max-width: 520px) {
+  .online-home-card {
+    padding: 16px;
+    border-radius: 22px;
+  }
+
+  .online-play-style-btn {
+    min-height: 82px;
+    border-radius: 20px;
+  }
+}

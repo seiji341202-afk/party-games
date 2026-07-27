@@ -1,0 +1,360 @@
+.majority-jack-game {
+  width: 100%;
+}
+
+.mj-setup-section {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.mj-setup-section span {
+  font-size: 0.82rem;
+  font-weight: 800;
+  opacity: 0.75;
+  letter-spacing: 0.08em;
+}
+
+.mj-setup-section input,
+.mj-name-grid input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.06);
+  color: white;
+  font-size: 1rem;
+  outline: none;
+}
+
+.mj-name-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.mj-name-grid label {
+  display: grid;
+  gap: 6px;
+}
+
+.mj-name-grid span {
+  font-size: 0.8rem;
+  font-weight: 800;
+  opacity: 0.75;
+}
+
+.mj-topic-box {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.mj-topic-box span {
+  font-size: 0.78rem;
+  opacity: 0.72;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.mj-topic-box strong {
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.mj-score-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.mj-score-row.force-two-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.mj-score-card {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.05);
+  border: 2px solid rgba(255,255,255,0.08);
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mj-score-card.active {
+  border-color: #60a5fa;
+  background: rgba(96,165,250,0.15);
+  transform: scale(1.03);
+}
+
+.mj-score-card span {
+  font-size: 0.78rem;
+  opacity: 0.72;
+  font-weight: 800;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mj-score-card strong {
+  font-size: 1.1rem;
+}
+
+.mj-turn {
+  text-align: center;
+  margin-bottom: 14px;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #facc15;
+  text-shadow: 0 0 10px rgba(250,204,21,0.35);
+}
+
+.mj-sub {
+  text-align: center;
+  margin-bottom: 16px;
+  font-size: 0.88rem;
+  opacity: 0.78;
+  line-height: 1.6;
+}
+
+.mj-talk-text {
+  text-align: center;
+  margin-bottom: 14px;
+  font-weight: 900;
+  color: #facc15;
+}
+
+.mj-option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.mj-option-grid.force-two-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.mj-option-card,
+.mj-talk-card {
+  min-height: 78px;
+  border: none;
+  border-radius: 18px;
+  padding: 14px;
+  background: linear-gradient(145deg, #ffffff, #dbeafe);
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 900;
+  box-shadow:
+    0 8px 18px rgba(0,0,0,0.25),
+    inset 0 2px 5px rgba(255,255,255,0.8);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.mj-option-card:active {
+  transform: scale(0.96);
+}
+
+.mj-talk-card {
+  opacity: 0.9;
+}
+
+.mj-timer {
+  width: 140px;
+  height: 140px;
+  margin: 18px auto;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle, rgba(96,165,250,0.35), rgba(37,99,235,0.08));
+  border: 3px solid rgba(96,165,250,0.55);
+  font-size: 3rem;
+  font-weight: 1000;
+  color: #bfdbfe;
+}
+
+.mj-majority-box {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 18px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(250,204,21,0.12);
+  border: 2px solid rgba(250,204,21,0.28);
+  text-align: center;
+}
+
+.mj-majority-box span {
+  font-size: 0.82rem;
+  opacity: 0.75;
+  font-weight: 800;
+}
+
+.mj-majority-box strong {
+  font-size: 1.25rem;
+  color: #facc15;
+}
+
+.mj-result-list,
+.mj-final-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.mj-result-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px 12px;
+  padding: 13px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.mj-result-card strong {
+  grid-column: 1 / -1;
+  font-size: 1rem;
+}
+
+.mj-result-card span,
+.mj-result-card small {
+  min-width: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.mj-result-card small {
+  color: #facc15;
+  font-weight: 1000;
+}
+
+.mj-final-card {
+  display: grid;
+  grid-template-columns: 70px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04));
+  border: 2px solid rgba(255,255,255,0.08);
+}
+
+.mj-final-card strong,
+.mj-final-card span {
+  font-weight: 900;
+}
+
+.mj-final-card span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mj-final-card small {
+  color: #facc15;
+  font-weight: 1000;
+}
+
+.large-btn {
+  width: 100%;
+  min-height: 58px;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+/* -------------------- */
+/* オンライン版ルール画像 */
+/* -------------------- */
+
+.ae-online-rule-box {
+  display: block;
+
+  width: calc(100% + 48px);
+
+  margin: 0 -24px 20px;
+
+  padding: 0;
+
+  border-radius: 0;
+
+  background: transparent;
+
+  border: none;
+}
+
+.ae-online-rule-box img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  max-height: none;
+
+  object-fit: contain;
+
+  border: none;
+  border-radius: 0;
+
+  background: none;
+
+  box-shadow: none;
+}
+
+@media (max-width: 520px) {
+
+  .ae-online-rule-box {
+    width: calc(100% + 36px);
+
+    margin: 0 -18px 18px;
+  }
+
+}
+
+@media (max-width: 520px) {
+  .mj-name-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mj-score-row,
+  .mj-score-row.force-two-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .mj-option-grid,
+  .mj-option-grid.force-two-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .mj-option-card,
+  .mj-talk-card {
+    min-height: 74px;
+    padding: 12px 8px;
+    font-size: 0.9rem;
+  }
+
+  .mj-result-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mj-final-card {
+    grid-template-columns: 56px 1fr auto;
+  }
+
+  .ae-online-rule-box {
+    width: calc(100% + 36px);
+    margin: 0 -18px 18px;
+  }
+}

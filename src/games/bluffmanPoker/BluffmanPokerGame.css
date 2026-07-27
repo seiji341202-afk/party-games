@@ -1,0 +1,384 @@
+.bluffman-poker-game .bluffman-handoff-card {
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.bluffman-poker-game .bluffman-table-card {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+/* ===== 上部3列固定 ===== */
+
+.bluffman-poker-game .bluffman-stats-grid {
+  position: sticky;
+  top: calc(8px + env(safe-area-inset-top));
+  z-index: 20;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px;
+  padding: 6px 0;
+  background: rgba(2, 6, 23, 0.88);
+  backdrop-filter: blur(12px);
+}
+
+.bluffman-poker-game .bluffman-stats-grid .stat-card {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.03));
+  padding: 10px 8px;
+  min-width: 0;
+}
+
+.bluffman-poker-game .bluffman-stats-grid .stat-label {
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+.bluffman-poker-game .bluffman-stats-grid .stat-value {
+  font-size: 1.08rem;
+  line-height: 1.1;
+}
+
+.bluffman-poker-game .bluffman-stats-grid .stat-note {
+  font-size: 0.66rem;
+}
+
+/* ===== カード ===== */
+
+.bluffman-card-wrap {
+  display: grid;
+  justify-items: center;
+  margin: 14px 0;
+}
+
+.bluffman-card {
+  position: relative;
+  width: min(58vw, 220px);
+  aspect-ratio: 5 / 7;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff, #e5e7eb);
+  color: #111827;
+  box-shadow:
+    0 14px 30px rgba(0,0,0,0.28),
+    inset 0 0 0 2px rgba(15, 23, 42, 0.12);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.bluffman-card.small {
+  width: min(28vw, 110px);
+  border-radius: 12px;
+}
+
+.bluffman-card.red {
+  color: #dc2626;
+}
+
+.bluffman-card.black {
+  color: #111827;
+}
+
+.bluffman-card.joker {
+  color: #7c3aed;
+  background:
+    radial-gradient(circle at top, rgba(168, 85, 247, 0.22), transparent 42%),
+    linear-gradient(145deg, #ffffff, #e5e7eb);
+}
+
+.bluffman-card-main.joker-main {
+  font-size: clamp(1.6rem, 8vw, 3rem);
+  letter-spacing: 0.05em;
+}
+
+.bluffman-card-corner {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.bluffman-card-corner.top {
+  top: 10px;
+  left: 10px;
+}
+
+.bluffman-card-corner.bottom {
+  right: 10px;
+  bottom: 10px;
+  transform: rotate(180deg);
+}
+
+.bluffman-card-corner strong {
+  font-size: 1rem;
+}
+
+.bluffman-card-corner span {
+  font-size: 0.95rem;
+}
+
+.bluffman-card.small .bluffman-card-corner {
+  top: 6px;
+  left: 6px;
+}
+
+.bluffman-card.small .bluffman-card-corner.bottom {
+  right: 6px;
+  bottom: 6px;
+  left: auto;
+  top: auto;
+}
+
+.bluffman-card.small .bluffman-card-corner strong {
+  font-size: 0.72rem;
+}
+
+.bluffman-card.small .bluffman-card-corner span {
+  font-size: 0.7rem;
+}
+
+.bluffman-card-main {
+  font-size: clamp(2.6rem, 14vw, 4.8rem);
+  line-height: 1;
+}
+
+.bluffman-card-suit {
+  position: absolute;
+  bottom: 28%;
+  font-size: clamp(1.4rem, 7vw, 2.4rem);
+}
+
+.bluffman-card.small .bluffman-card-main {
+  font-size: clamp(1.7rem, 8vw, 2.5rem);
+}
+
+.bluffman-card.small .bluffman-card-main.joker-main {
+  font-size: clamp(0.9rem, 4vw, 1.35rem);
+}
+
+.bluffman-card.small .bluffman-card-suit {
+  bottom: 26%;
+  font-size: clamp(0.9rem, 4vw, 1.35rem);
+}
+
+/* ===== 一覧系 ===== */
+
+.bluffman-player-grid,
+.bluffman-reveal-grid,
+.bluffman-score-grid,
+.bluffman-change-list {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+
+.bluffman-player-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.bluffman-player-card,
+.bluffman-reveal-item,
+.bluffman-score-card,
+.bluffman-change-item {
+  border-radius: 16px;
+  padding: 12px;
+  background: rgba(255,255,255,0.04);
+  color: #e5e7eb;
+  border: 1px solid transparent;
+  display: grid;
+  gap: 4px;
+  text-align: left;
+}
+
+.bluffman-player-card span,
+.bluffman-reveal-item span,
+.bluffman-score-card span,
+.bluffman-change-item span {
+  color: #cbd5e1;
+}
+
+.bluffman-player-card.selected {
+  border-color: rgba(245, 158, 11, 0.85);
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.bluffman-action-box {
+  margin: 14px 0;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--line);
+}
+
+.bluffman-reveal-item {
+  justify-items: center;
+  text-align: center;
+}
+
+.bluffman-reveal-item.battle {
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.bluffman-reveal-item.fold {
+  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.bluffman-change-item {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+/* ===== 新ROUND RESULT ===== */
+
+.bluffman-round-result-card {
+  display: grid;
+  gap: 12px;
+}
+
+.bluffman-result-list {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+
+.bluffman-result-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 112px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.bluffman-result-row.winner {
+  border-color: rgba(34, 197, 94, 0.42);
+  background:
+    radial-gradient(circle at top left, rgba(34, 197, 94, 0.14), transparent 42%),
+    rgba(34, 197, 94, 0.07);
+}
+
+.bluffman-result-row.fold {
+  border-color: rgba(148, 163, 184, 0.32);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.bluffman-result-info {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.bluffman-result-info strong {
+  font-size: 1.05rem;
+}
+
+.bluffman-result-info span {
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+
+.bluffman-fold-label {
+  display: grid;
+  place-items: center;
+  width: min(28vw, 110px);
+  aspect-ratio: 5 / 7;
+  border-radius: 12px;
+  border: 1px dashed rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.45);
+  color: #cbd5e1;
+  font-weight: 800;
+}
+
+@media (min-width: 700px) {
+  .bluffman-player-grid,
+  .bluffman-score-grid,
+  .bluffman-change-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bluffman-reveal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .bluffman-result-list {
+    gap: 14px;
+  }
+
+  .bluffman-result-row {
+    min-height: 126px;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 460px) {
+  .bluffman-poker-game .bluffman-stats-grid {
+    position: sticky;
+    top: calc(8px + env(safe-area-inset-top));
+    z-index: 20;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 7px;
+    padding: 6px 0;
+    background: rgba(2, 6, 23, 0.88);
+    backdrop-filter: blur(12px);
+  }
+
+  .bluffman-poker-game .bluffman-stats-grid .stat-card {
+    padding: 10px 7px;
+  }
+
+  .bluffman-poker-game .bluffman-stats-grid .stat-label {
+    font-size: 0.68rem;
+  }
+
+  .bluffman-poker-game .bluffman-stats-grid .stat-value {
+    font-size: 1rem;
+  }
+
+  .bluffman-player-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bluffman-player-card,
+  .bluffman-reveal-item,
+  .bluffman-score-card,
+  .bluffman-change-item {
+    padding: 10px;
+    border-radius: 14px;
+  }
+
+  .bluffman-player-card strong,
+  .bluffman-reveal-item strong,
+  .bluffman-score-card strong,
+  .bluffman-change-item strong {
+    font-size: 0.88rem;
+  }
+
+  .bluffman-player-card span,
+  .bluffman-reveal-item span,
+  .bluffman-score-card span,
+  .bluffman-change-item span {
+    font-size: 0.78rem;
+  }
+
+  .bluffman-result-row {
+    min-height: 102px;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .bluffman-result-info strong {
+    font-size: 0.96rem;
+  }
+
+  .bluffman-result-info span {
+    font-size: 0.8rem;
+  }
+
+  .bluffman-fold-label {
+    width: min(28vw, 96px);
+    font-size: 0.82rem;
+  }
+}

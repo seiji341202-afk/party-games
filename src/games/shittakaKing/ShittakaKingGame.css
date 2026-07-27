@@ -1,0 +1,296 @@
+.shittaka-game {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.shittaka-card {
+  width: min(100%, 720px);
+  display: grid;
+  gap: 18px;
+  padding: clamp(18px, 4vw, 28px);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top left, rgba(251, 191, 36, 0.18), transparent 42%),
+    radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.14), transparent 46%),
+    rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+  color: #f8fafc;
+}
+
+.shittaka-card h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 6vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.shittaka-card p {
+  margin: 0;
+  color: #cbd5e1;
+  line-height: 1.75;
+  font-weight: 700;
+}
+
+.shittaka-eyebrow {
+  color: #fbbf24 !important;
+  font-size: 0.75rem;
+  font-weight: 1000;
+  letter-spacing: 0.16em;
+}
+
+.shittaka-topic-box {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.26);
+}
+
+.shittaka-topic-box.small {
+  padding: 14px;
+  border-radius: 18px;
+}
+
+.shittaka-topic-box span,
+.shittaka-question-box span,
+.shittaka-result-grid span,
+.shittaka-winner-box span {
+  color: #94a3b8;
+  font-size: 0.78rem;
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+}
+
+.shittaka-topic-box strong {
+  font-size: clamp(1.35rem, 7vw, 2.45rem);
+  line-height: 1.2;
+}
+
+.shittaka-presenter-name {
+  padding: 22px;
+  border-radius: 24px;
+  text-align: center;
+  font-size: clamp(1.8rem, 8vw, 3rem);
+  font-weight: 1000;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.shittaka-note {
+  color: #fef3c7 !important;
+}
+
+.shittaka-primary-btn,
+.shittaka-secondary-btn {
+  width: 100%;
+  min-height: 56px;
+  border: 0;
+  border-radius: 18px;
+  padding: 14px 18px;
+  font-size: 1rem;
+  font-weight: 1000;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+}
+
+.shittaka-primary-btn {
+  color: #111827;
+  background: linear-gradient(135deg, #fbbf24, #f97316);
+  box-shadow: 0 14px 28px rgba(249, 115, 22, 0.22);
+}
+
+.shittaka-secondary-btn {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.shittaka-primary-btn:hover,
+.shittaka-secondary-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.shittaka-primary-btn:active,
+.shittaka-secondary-btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.shittaka-two-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.shittaka-score-list,
+.shittaka-vote-list {
+  display: grid;
+  gap: 10px;
+}
+
+.shittaka-score-row,
+.shittaka-vote-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.shittaka-score-row span,
+.shittaka-vote-row span {
+  min-width: 0;
+  color: #e5e7eb;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.shittaka-score-row strong {
+  color: #fbbf24;
+  white-space: nowrap;
+}
+
+.shittaka-vote-row small {
+  color: #cbd5e1;
+  font-weight: 800;
+  text-align: right;
+}
+
+.shittaka-card.secret {
+  background:
+    radial-gradient(circle at top, rgba(239, 68, 68, 0.18), transparent 44%),
+    rgba(15, 23, 42, 0.94);
+}
+
+.shittaka-card.presentation {
+  text-align: center;
+}
+
+.shittaka-timer {
+  width: min(260px, 70vw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  border-radius: 999px;
+  color: #f8fafc;
+  font-size: clamp(4rem, 22vw, 8rem);
+  font-weight: 1000;
+  line-height: 1;
+  background:
+    radial-gradient(circle, rgba(251, 191, 36, 0.26), rgba(249, 115, 22, 0.1) 58%, transparent 60%),
+    rgba(255, 255, 255, 0.06);
+  border: 3px solid rgba(251, 191, 36, 0.42);
+  box-shadow:
+    0 0 0 8px rgba(251, 191, 36, 0.08),
+    0 18px 46px rgba(0, 0, 0, 0.24);
+}
+
+.shittaka-timer-label {
+  margin-top: -12px !important;
+  color: #fbbf24 !important;
+}
+
+.shittaka-question-box {
+  display: grid;
+  gap: 8px;
+  min-height: 100px;
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  text-align: left;
+}
+
+.shittaka-question-box strong {
+  color: #dbeafe;
+  font-size: clamp(1.1rem, 5vw, 1.65rem);
+  line-height: 1.35;
+}
+
+.shittaka-question-box.active {
+  animation: shittaka-pop 0.35s ease;
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(96, 165, 250, 0.58);
+}
+
+@keyframes shittaka-pop {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.shittaka-result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.shittaka-result-grid > div,
+.shittaka-winner-box,
+.shittaka-presenter-point {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.shittaka-result-grid strong,
+.shittaka-winner-box strong {
+  color: #f8fafc;
+  font-size: 1.2rem;
+}
+
+.shittaka-presenter-point {
+  color: #111827;
+  text-align: center;
+  font-size: clamp(1.25rem, 5vw, 1.8rem);
+  font-weight: 1000;
+  background: linear-gradient(135deg, #fbbf24, #f97316);
+}
+
+.shittaka-winner-box {
+  text-align: center;
+  background: rgba(251, 191, 36, 0.12);
+  border-color: rgba(251, 191, 36, 0.32);
+}
+
+.shittaka-winner-box strong {
+  color: #fbbf24;
+  font-size: clamp(1.8rem, 8vw, 3rem);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .shittaka-card {
+    border-radius: 22px;
+  }
+
+  .shittaka-two-buttons,
+  .shittaka-result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shittaka-score-row,
+  .shittaka-vote-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .shittaka-vote-row small {
+    text-align: left;
+  }
+}

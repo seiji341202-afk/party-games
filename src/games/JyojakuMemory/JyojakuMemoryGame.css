@@ -1,0 +1,445 @@
+.jyojaku-memory-game {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.jyojaku-memory-game .screen-card {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* ===== 設定 ===== */
+
+.jyojaku-select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.06);
+  color: white;
+  font-size: 1rem;
+  font-weight: 900;
+  outline: none;
+}
+
+/* ===== ステータス ===== */
+
+.jyojaku-compact-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.jyojaku-compact-stats .stat-card {
+  min-width: 0;
+  padding: 10px 8px;
+}
+
+.jyojaku-compact-stats .stat-value {
+  font-size: 1.05rem;
+}
+
+/* ===== プレイヤー ===== */
+
+.jyojaku-compact-player-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.jyojaku-compact-player-panel h3 {
+  margin: 0;
+}
+
+.jyojaku-player-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.jyojaku-player-card {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.jyojaku-player-card.current {
+  border-color: rgba(250, 204, 21, 0.75);
+  background:
+    radial-gradient(circle at top, rgba(250, 204, 21, 0.16), transparent 65%),
+    rgba(250, 204, 21, 0.08);
+}
+
+.jyojaku-player-card strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.jyojaku-player-card span {
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* ===== 盤面 ===== */
+
+.jyojaku-board-wrap {
+  position: relative;
+  display: grid;
+  gap: 12px;
+}
+
+.jyojaku-board-wrap h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.jyojaku-board {
+  width: 100%;
+}
+
+/* 6×9 */
+
+.jyojaku-board.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.jyojaku-board-card,
+.jyojaku-board-empty {
+  aspect-ratio: 2 / 3;
+  min-width: 0;
+  border-radius: 10px;
+}
+
+.jyojaku-board-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 0;
+  color: #111827;
+  background:
+    radial-gradient(circle at top left, rgba(255,255,255,0.28), transparent 36%),
+    linear-gradient(135deg, #facc15, #fb923c);
+  font-size: clamp(0.8rem, 3vw, 1.2rem);
+  font-weight: 1000;
+  box-shadow:
+    0 8px 16px rgba(0,0,0,0.24),
+    inset 0 1px 0 rgba(255,255,255,0.35);
+  transition:
+    transform 0.12s ease,
+    filter 0.12s ease,
+    opacity 0.12s ease;
+}
+
+.jyojaku-board-card:active {
+  transform: scale(0.94);
+}
+
+.jyojaku-board-card:disabled {
+  cursor: not-allowed;
+}
+
+.jyojaku-board-card.flipped {
+  color: white;
+  background:
+    radial-gradient(circle at top, rgba(255,255,255,0.16), transparent 48%),
+    linear-gradient(135deg, #2563eb, #7c3aed);
+}
+
+.jyojaku-card-answer {
+  width: 100%;
+  padding: 4px;
+  box-sizing: border-box;
+  font-size: clamp(0.46rem, 1.9vw, 0.72rem);
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.jyojaku-board-empty {
+  opacity: 0.18;
+  background: rgba(255,255,255,0.04);
+  border: 1px dashed rgba(255,255,255,0.08);
+}
+
+/* ランダム霧散 */
+
+.jyojaku-board.scatter {
+  position: relative;
+  height: min(128vw, 690px);
+  min-height: 600px;
+  overflow: hidden;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at top, rgba(56, 189, 248, 0.12), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(250, 204, 21, 0.08), transparent 45%),
+    rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.jyojaku-board.scatter .jyojaku-board-card,
+.jyojaku-board.scatter .jyojaku-board-empty {
+  position: absolute;
+  width: min(10.8vw, 56px);
+  height: min(16.2vw, 84px);
+  aspect-ratio: auto;
+  border-radius: 8px;
+}
+
+.jyojaku-board.scatter .jyojaku-board-card {
+  z-index: 1;
+  font-size: clamp(0.72rem, 2.4vw, 1rem);
+}
+
+.jyojaku-board.scatter .jyojaku-board-card:hover {
+  z-index: 5;
+}
+
+.jyojaku-board.scatter .jyojaku-board-card:active {
+  transform: scale(0.94) !important;
+  z-index: 6;
+}
+
+.jyojaku-board.scatter .jyojaku-board-card.flipped {
+  z-index: 4;
+}
+
+.jyojaku-board.scatter .jyojaku-board-empty {
+  display: none;
+}
+
+.jyojaku-board.scatter .jyojaku-card-answer {
+  font-size: clamp(0.42rem, 1.55vw, 0.62rem);
+  line-height: 1.08;
+  padding: 2px;
+}
+
+/* ===== モーダル ===== */
+
+.jyojaku-result-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  overflow-x: hidden;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(10px);
+}
+
+.jyojaku-result-window {
+  width: min(92vw, 520px);
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+  max-height: 88vh;
+  overflow-y: auto;
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 26px;
+  color: #f8fafc;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04)),
+    rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 24px 70px rgba(0,0,0,0.48);
+}
+
+.jyojaku-result-window * {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.jyojaku-result-window h3 {
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* ===== 問題表示 ===== */
+
+.jyojaku-question-box {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at top, rgba(56, 189, 248, 0.16), transparent 65%),
+    rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+.jyojaku-question-box span {
+  width: fit-content;
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: #111827;
+  background: linear-gradient(135deg, #facc15, #fb923c);
+  font-size: 0.7rem;
+  font-weight: 1000;
+}
+
+.jyojaku-question-box strong {
+  display: block;
+  width: 100%;
+  color: #e0f2fe;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ===== 結果表示 ===== */
+
+.jyojaku-result-card-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.jyojaku-answer-card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-height: 132px;
+  padding: 14px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at top, rgba(250, 204, 21, 0.18), transparent 62%),
+    rgba(250, 204, 21, 0.08);
+  border: 1px solid rgba(250, 204, 21, 0.22);
+}
+
+.jyojaku-answer-card span {
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: #111827;
+  background: linear-gradient(135deg, #facc15, #fb923c);
+  font-size: 0.68rem;
+  font-weight: 1000;
+}
+
+.jyojaku-answer-card strong {
+  color: #fef3c7;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.jyojaku-answer-card small {
+  color: #dbeafe;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.jyojaku-result-list {
+  display: grid;
+  gap: 8px;
+}
+
+.jyojaku-result-item {
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #dbeafe;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+/* ===== スマホ調整 ===== */
+
+@media (max-width: 520px) {
+  .jyojaku-compact-stats {
+    gap: 6px;
+  }
+
+  .jyojaku-compact-stats .stat-card {
+    padding: 9px 6px;
+  }
+
+  .jyojaku-compact-stats .stat-label {
+    font-size: 0.66rem;
+  }
+
+  .jyojaku-compact-stats .stat-value {
+    font-size: 0.88rem;
+  }
+
+  .jyojaku-compact-stats .stat-note {
+    font-size: 0.6rem;
+  }
+
+  .jyojaku-player-grid {
+    gap: 8px;
+  }
+
+  .jyojaku-player-card {
+    padding: 10px;
+    border-radius: 14px;
+  }
+
+  .jyojaku-board.quiz-grid {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .jyojaku-board-card,
+  .jyojaku-board-empty {
+    border-radius: 7px;
+  }
+
+  .jyojaku-board.scatter {
+    height: 640px;
+    min-height: 640px;
+  }
+
+  .jyojaku-board.scatter .jyojaku-board-card {
+    width: 9.8vw;
+    height: 14.7vw;
+    border-radius: 7px;
+  }
+
+  .jyojaku-result-window {
+    padding: 16px;
+    border-radius: 22px;
+  }
+
+  .jyojaku-question-box {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .jyojaku-question-box strong {
+    font-size: 0.95rem;
+  }
+
+  .jyojaku-result-card-wrap {
+    gap: 8px;
+  }
+
+  .jyojaku-answer-card {
+    min-height: 120px;
+    padding: 11px;
+    border-radius: 16px;
+  }
+
+  .jyojaku-answer-card strong {
+    font-size: 1rem;
+  }
+
+  .jyojaku-answer-card small {
+    font-size: 0.72rem;
+  }
+}

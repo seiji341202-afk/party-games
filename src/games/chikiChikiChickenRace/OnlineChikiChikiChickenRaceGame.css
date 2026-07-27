@@ -1,0 +1,341 @@
+.chicken-race {
+  width: 100%;
+}
+
+.chicken-race .screen-card {
+  display: grid;
+  gap: 20px;
+}
+
+/* ==========================
+   メッセージ
+========================== */
+
+.chicken-message {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #facc15;
+}
+
+.chicken-sub-message {
+  text-align: center;
+  color: #cbd5e1;
+  margin-top: -10px;
+  font-size: .95rem;
+}
+
+/* ==========================
+   プレイヤー一覧
+========================== */
+
+.chicken-player-list,
+.chicken-result-list {
+  display: grid;
+  gap: 18px;
+}
+
+/* ==========================
+   カード
+========================== */
+
+.chicken-player-card,
+.chicken-result-card {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 20px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.08),
+      rgba(255,255,255,.04)
+    );
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.08),
+    0 10px 20px rgba(0,0,0,.25);
+}
+
+.chicken-player-card.me,
+.chicken-result-card.me {
+  border: 2px solid #facc15;
+}
+
+/* ==========================
+   ヘッダー
+========================== */
+
+.chicken-player-header,
+.chicken-result-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.chicken-bar-label {
+  display: block;
+  font-size: .72rem;
+  letter-spacing: .15em;
+  color: #94a3b8;
+  margin-bottom: 2px;
+}
+
+.player-name {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.chicken-status-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 900;
+}
+
+.chicken-status-badge.stop {
+  background: #2563eb;
+}
+
+.chicken-status-badge.bust {
+  background: #dc2626;
+}
+
+/* ==========================
+   ゲージ
+========================== */
+
+.chicken-level-bar {
+  position: relative;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #1e293b;
+  border: 2px solid rgba(255,255,255,.08);
+}
+
+.chicken-zero-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: #ef4444;
+  z-index: 5;
+}
+
+.chicken-level-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  transition: .35s;
+}
+
+.chicken-level-fill.playing {
+  background:
+    linear-gradient(
+      90deg,
+      #4ade80,
+      #84cc16
+    );
+}
+
+.chicken-level-fill.stop {
+  background:
+    linear-gradient(
+      90deg,
+      #38bdf8,
+      #2563eb
+    );
+}
+
+.chicken-level-fill.bust {
+  background:
+    linear-gradient(
+      90deg,
+      #ef4444,
+      #991b1b
+    );
+}
+
+/* ==========================
+   11段階メモリ
+========================== */
+
+.chicken-level-cells {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+}
+
+.chicken-level-cells span {
+  border-left: 1px solid rgba(255,255,255,.12);
+}
+
+.chicken-level-cells span:first-child {
+  border-left: none;
+}
+
+/* ==========================
+   数字表示
+========================== */
+
+.chicken-level-number {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 900;
+  color: white;
+  text-shadow:
+    0 2px 6px rgba(0,0,0,.9);
+  z-index: 10;
+}
+
+.chicken-level-number.bust {
+  color: #fff;
+}
+
+/* ==========================
+   自分のカード
+========================== */
+
+.chicken-hidden-me-card {
+  padding: 20px;
+  border-radius: 18px;
+  text-align: center;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.08),
+      rgba(255,255,255,.04)
+    );
+}
+
+.chicken-hidden-me-card strong {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.chicken-hidden-me-card span {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #facc15;
+}
+
+/* ==========================
+   ボタン
+========================== */
+
+.chicken-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.chicken-buttons button {
+  min-height: 72px;
+  border-radius: 18px;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.chicken-buttons .primary-btn {
+  background:
+    linear-gradient(
+      135deg,
+      #4ade80,
+      #22c55e
+    );
+}
+
+.chicken-buttons .secondary-btn {
+  background:
+    linear-gradient(
+      135deg,
+      #60a5fa,
+      #2563eb
+    );
+}
+
+/* ==========================
+   結果
+========================== */
+
+.chicken-result-note {
+  text-align: center;
+  color: #cbd5e1;
+}
+
+.chicken-result-main strong {
+  font-size: 1.1rem;
+}
+
+.chicken-result-main span {
+  flex: 1;
+  font-weight: 800;
+  text-align: center;
+}
+
+.chicken-result-main small {
+  font-size: 1rem;
+  color: #facc15;
+  font-weight: 900;
+}
+
+/* ==========================
+   オンライン版ルール画像
+========================== */
+
+.ae-online-rule-box {
+  display: block;
+  width: calc(100% + 48px);
+  margin: 0 -24px 20px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.ae-online-rule-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ==========================
+   スマホ
+========================== */
+
+@media (max-width: 600px) {
+  .chicken-level-bar {
+    height: 28px;
+  }
+
+  .chicken-level-number {
+    font-size: .95rem;
+  }
+
+  .chicken-buttons {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 460px) {
+  .ae-online-rule-box {
+    width: calc(100% + 36px);
+    margin: 0 -18px 18px;
+  }
+}

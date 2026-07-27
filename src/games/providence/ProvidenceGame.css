@@ -1,0 +1,487 @@
+.providence-game {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  padding-top: 0;
+}
+
+.providence-game .screen-card {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.providence-select {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.04);
+  color: #e5e7eb;
+  padding: 12px 14px;
+  margin-top: 6px;
+}
+
+/* ===== 上部3列固定 ===== */
+
+.providence-game .providence-stats-grid {
+  position: fixed;
+  top: calc(8px + env(safe-area-inset-top));
+  left: 14px;
+  right: 14px;
+  z-index: 100;
+
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px;
+
+  width: auto;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 6px 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(2, 6, 23, 0.98),
+      rgba(2, 6, 23, 0.94)
+    );
+  backdrop-filter: blur(14px);
+}
+
+.providence-game .providence-stats-grid .stat-card {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.035));
+  padding: 10px 8px;
+  min-width: 0;
+  border-radius: 16px;
+}
+
+.providence-game .providence-stats-grid .stat-label {
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+.providence-game .providence-stats-grid .stat-value {
+  font-size: 1.08rem;
+  line-height: 1.1;
+}
+
+.providence-game .providence-stats-grid .stat-note {
+  font-size: 0.66rem;
+}
+
+.providence-rule-stat {
+  width: 100%;
+  text-align: left;
+  color: inherit;
+}
+
+.providence-rule-stat:active {
+  transform: scale(0.98);
+}
+
+/* ===== RULE DETAIL固定 ===== */
+
+.providence-rule-card {
+  position: fixed;
+  top: calc(104px + env(safe-area-inset-top));
+  left: 14px;
+  right: 14px;
+  z-index: 95;
+
+  width: auto;
+  max-width: 1040px;
+  margin: 0 auto;
+
+  border-color: rgba(245, 158, 11, 0.35);
+
+  background:
+    radial-gradient(circle at top, rgba(245, 158, 11, 0.10), transparent 44%),
+    rgba(17, 24, 39, 0.98);
+
+  backdrop-filter: blur(14px);
+}
+
+/* 上部固定分の余白 */
+.providence-game:has(.providence-rule-card) {
+  padding-top: 300px;
+}
+
+.providence-game:not(:has(.providence-rule-card)) {
+  padding-top: 108px;
+}
+
+/* ===== 共通カード ===== */
+
+.providence-handoff-card,
+.providence-ready-card {
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.providence-score-grid,
+.providence-open-grid {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+
+.providence-score-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.providence-score-card,
+.providence-open-card {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid transparent;
+}
+
+.providence-score-card span,
+.providence-open-card span {
+  color: #cbd5e1;
+}
+
+/* ===== 手札：ここだけ横スクロール ===== */
+
+.providence-hand-scroll {
+  width: 100%;
+  max-width: 100%;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+
+  padding-bottom: 10px;
+  margin: 12px 0 18px;
+
+  scrollbar-width: thin;
+}
+
+.providence-hand-grid {
+  display: flex;
+  flex-wrap: nowrap;
+
+  width: max-content;
+  min-width: max-content;
+
+  gap: 10px;
+  padding-right: 12px;
+}
+
+.providence-hand-card {
+  flex: 0 0 122px;
+
+  width: 122px;
+  min-width: 122px;
+  max-width: 122px;
+
+  border-radius: 16px;
+  padding: 8px;
+
+  background: rgba(255,255,255,0.04);
+  border: 1px solid transparent;
+
+  display: grid;
+  place-items: center;
+}
+
+.providence-hand-card.selected {
+  border-color: rgba(245, 158, 11, 0.85);
+  background: rgba(245, 158, 11, 0.12);
+}
+
+/* ===== 手札カードサイズ ===== */
+
+.providence-hand-card .providence-card {
+  width: 104px;
+  border-radius: 12px;
+}
+
+.providence-hand-card .providence-card-main {
+  font-size: clamp(1.7rem, 8vw, 2.5rem);
+}
+
+.providence-hand-card .providence-card-corner {
+  top: 6px;
+  left: 6px;
+}
+
+.providence-hand-card .providence-card-corner.bottom {
+  right: 6px;
+  bottom: 6px;
+  left: auto;
+  top: auto;
+}
+
+.providence-hand-card .providence-card-corner strong {
+  font-size: 0.68rem;
+}
+
+.providence-hand-card .providence-card-corner span {
+  font-size: 0.64rem;
+}
+
+/* ===== トランプ ===== */
+
+.providence-card {
+  position: relative;
+
+  width: min(42vw, 170px);
+  aspect-ratio: 5 / 7;
+
+  border-radius: 18px;
+
+  background: linear-gradient(145deg, #ffffff, #e5e7eb);
+
+  color: #111827;
+
+  box-shadow:
+    0 14px 30px rgba(0,0,0,0.28),
+    inset 0 0 0 2px rgba(15, 23, 42, 0.12);
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+}
+
+.providence-card.small {
+  width: 104px;
+  border-radius: 12px;
+}
+
+.providence-card.red {
+  color: #dc2626;
+}
+
+.providence-card.black {
+  color: #111827;
+}
+
+.providence-card-corner {
+  position: absolute;
+
+  display: grid;
+  justify-items: center;
+
+  line-height: 1;
+  font-weight: 800;
+}
+
+.providence-card-corner.top {
+  top: 8px;
+  left: 8px;
+}
+
+.providence-card-corner.bottom {
+  right: 8px;
+  bottom: 8px;
+  transform: rotate(180deg);
+}
+
+.providence-card-corner strong {
+  font-size: 0.9rem;
+}
+
+.providence-card-corner span {
+  font-size: 0.84rem;
+}
+
+.providence-card.small .providence-card-corner {
+  top: 6px;
+  left: 6px;
+}
+
+.providence-card.small .providence-card-corner.bottom {
+  right: 6px;
+  bottom: 6px;
+  left: auto;
+  top: auto;
+}
+
+.providence-card.small .providence-card-corner strong {
+  font-size: 0.68rem;
+}
+
+.providence-card.small .providence-card-corner span {
+  font-size: 0.64rem;
+}
+
+.providence-card-main {
+  font-size: clamp(2.4rem, 12vw, 4rem);
+  line-height: 1;
+}
+
+.providence-card.small .providence-card-main {
+  font-size: clamp(1.7rem, 8vw, 2.5rem);
+}
+
+/* ===== 公開 ===== */
+
+.providence-open-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.providence-open-card {
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.providence-open-card.winner {
+  border-color: rgba(34, 197, 94, 0.55);
+
+  background:
+    radial-gradient(circle at top, rgba(34, 197, 94, 0.16), transparent 42%),
+    rgba(34, 197, 94, 0.08);
+}
+
+/* ===== カウント ===== */
+
+.providence-countdown-card {
+  text-align: center;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.providence-countdown-card strong,
+.providence-countdown-number {
+  display: block;
+
+  font-size: clamp(5rem, 28vw, 9rem);
+  line-height: 1;
+
+  margin: 12px 0 18px;
+
+  color: #fcd34d;
+}
+
+/* ===== PC ===== */
+
+@media (min-width: 700px) {
+  .providence-game .providence-stats-grid,
+  .providence-rule-card {
+    left: 50%;
+    right: auto;
+    width: calc(100% - 28px);
+    max-width: 1040px;
+    transform: translateX(-50%);
+  }
+
+  .providence-score-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .providence-hand-card {
+    flex-basis: 128px;
+    width: 128px;
+    min-width: 128px;
+    max-width: 128px;
+  }
+
+  .providence-hand-card .providence-card {
+    width: 112px;
+  }
+
+  .providence-open-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .providence-card.small {
+    width: 112px;
+  }
+}
+
+/* ===== スマホ ===== */
+
+@media (max-width: 460px) {
+  .providence-game .providence-stats-grid {
+    top: calc(6px + env(safe-area-inset-top));
+    left: 14px;
+    right: 14px;
+    gap: 7px;
+  }
+
+  .providence-game .providence-stats-grid .stat-card {
+    padding: 10px 7px;
+  }
+
+  .providence-game .providence-stats-grid .stat-label {
+    font-size: 0.68rem;
+  }
+
+  .providence-game .providence-stats-grid .stat-value {
+    font-size: 1rem;
+  }
+
+  .providence-game .providence-stats-grid .stat-note {
+    font-size: 0.62rem;
+  }
+
+  .providence-rule-card {
+    top: calc(96px + env(safe-area-inset-top));
+    left: 14px;
+    right: 14px;
+  }
+
+  .providence-game:has(.providence-rule-card) {
+    padding-top: 292px;
+  }
+
+  .providence-game:not(:has(.providence-rule-card)) {
+    padding-top: 104px;
+  }
+
+  .providence-hand-card {
+    flex: 0 0 122px;
+
+    width: 122px;
+    min-width: 122px;
+    max-width: 122px;
+  }
+
+  .providence-hand-card .providence-card {
+    width: 104px;
+  }
+
+  .providence-card.small {
+    width: 104px;
+  }
+}
+
+/* ===== オンライン版ルール画像 ===== */
+
+.ae-online-rule-box {
+  display: block;
+  width: calc(100% + 48px);
+  margin: 0 -24px 20px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.ae-online-rule-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+
+  border: none;
+  border-radius: 0;
+
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 460px) {
+  .ae-online-rule-box {
+    width: calc(100% + 36px);
+    margin: 0 -18px 18px;
+  }
+}

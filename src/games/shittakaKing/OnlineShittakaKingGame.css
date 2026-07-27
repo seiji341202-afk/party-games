@@ -1,0 +1,288 @@
+.online-shittaka-game {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.online-shittaka-card {
+  width: min(100%, 720px);
+  display: grid;
+  gap: 18px;
+  padding: clamp(18px, 4vw, 28px);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top left, rgba(251,191,36,.18), transparent 42%),
+    radial-gradient(circle at bottom right, rgba(59,130,246,.14), transparent 46%),
+    rgba(15,23,42,.92);
+  border: 1px solid rgba(255,255,255,.12);
+  color: #f8fafc;
+}
+
+.online-shittaka-card h2 {
+  margin: 0;
+  font-size: clamp(1.6rem,6vw,2.5rem);
+}
+
+.online-shittaka-card p {
+  margin: 0;
+  color: #cbd5e1;
+  line-height: 1.7;
+  font-weight: 700;
+}
+
+.online-shittaka-eyebrow {
+  color: #fbbf24;
+  font-size: .78rem;
+  letter-spacing: .15em;
+  font-weight: 1000;
+}
+
+.online-shittaka-presenter {
+  padding: 22px;
+  border-radius: 22px;
+  text-align: center;
+  font-size: clamp(2rem,8vw,3rem);
+  font-weight: 1000;
+  background: rgba(255,255,255,.08);
+}
+
+.online-shittaka-topic-box {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(251,191,36,.08);
+  border: 1px solid rgba(251,191,36,.25);
+}
+
+.online-shittaka-topic-box.small {
+  padding: 14px;
+}
+
+.online-shittaka-topic-box span,
+.online-shittaka-question-box span,
+.online-shittaka-state-box span,
+.online-shittaka-result-grid span,
+.online-shittaka-winner-box span {
+  color: #94a3b8;
+  font-size: .8rem;
+  font-weight: 900;
+}
+
+.online-shittaka-topic-box strong {
+  font-size: clamp(1.4rem,6vw,2.3rem);
+}
+
+.online-shittaka-primary-btn,
+.online-shittaka-secondary-btn {
+  width: 100%;
+  min-height: 56px;
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 1000;
+  transition: .15s;
+}
+
+.online-shittaka-primary-btn {
+  background: linear-gradient(135deg,#fbbf24,#f97316);
+  color: #111827;
+}
+
+.online-shittaka-secondary-btn {
+  background: rgba(255,255,255,.08);
+  color: white;
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+.online-shittaka-primary-btn:hover,
+.online-shittaka-secondary-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.online-shittaka-two-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.online-shittaka-player-list,
+.online-shittaka-score-list,
+.online-shittaka-vote-list {
+  display: grid;
+  gap: 10px;
+}
+
+.online-shittaka-player,
+.online-shittaka-score-row,
+.online-shittaka-vote-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.06);
+}
+
+.online-shittaka-player span,
+.online-shittaka-score-row span,
+.online-shittaka-vote-row span {
+  font-weight: 900;
+}
+
+.online-shittaka-score-row strong {
+  color: #fbbf24;
+}
+
+.online-shittaka-message {
+  text-align: center;
+}
+
+.online-shittaka-card.presentation {
+  text-align: center;
+}
+
+.online-shittaka-timer {
+  width: min(250px,70vw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  border-radius: 999px;
+  font-size: clamp(4rem,20vw,7rem);
+  font-weight: 1000;
+  background:
+    radial-gradient(circle,rgba(251,191,36,.25),rgba(249,115,22,.08) 60%,transparent 62%),
+    rgba(255,255,255,.05);
+  border: 3px solid rgba(251,191,36,.45);
+}
+
+.online-shittaka-timer-label {
+  color: #fbbf24 !important;
+}
+
+.online-shittaka-question-box {
+  display: grid;
+  gap: 8px;
+  min-height: 95px;
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(59,130,246,.10);
+  border: 1px solid rgba(59,130,246,.25);
+}
+
+.online-shittaka-question-box strong {
+  font-size: clamp(1.1rem,5vw,1.5rem);
+}
+
+.online-shittaka-question-box.active {
+  animation: onlineShittakaPop .35s ease;
+}
+
+@keyframes onlineShittakaPop {
+  0% {
+    transform: scale(.95);
+    opacity: .6;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.online-shittaka-state-box {
+  display: grid;
+  gap: 5px;
+  padding: 16px;
+  text-align: center;
+  border-radius: 18px;
+  background: rgba(255,255,255,.06);
+}
+
+.online-shittaka-state-box strong {
+  font-size: 1.5rem;
+  color: #fbbf24;
+}
+
+.online-shittaka-result-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+}
+
+.online-shittaka-result-grid > div {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.06);
+}
+
+.online-shittaka-presenter-point {
+  padding: 18px;
+  border-radius: 18px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 1000;
+  color: #111827;
+  background: linear-gradient(135deg,#fbbf24,#f97316);
+}
+
+.online-shittaka-winner-box {
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  border-radius: 18px;
+  background: rgba(251,191,36,.10);
+}
+
+.online-shittaka-winner-box strong {
+  color: #fbbf24;
+  font-size: clamp(2rem,8vw,3rem);
+}
+
+/* ルール画像 */
+.online-shittaka-rule-box {
+  display: block;
+  width: calc(100% + clamp(36px, 8vw, 56px));
+  margin: 0 calc(clamp(18px, 4vw, 28px) * -1) 20px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.online-shittaka-rule-box span {
+  display: none;
+}
+
+.online-shittaka-rule-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (max-width:560px) {
+  .online-shittaka-two-buttons,
+  .online-shittaka-result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .online-shittaka-player,
+  .online-shittaka-score-row,
+  .online-shittaka-vote-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}

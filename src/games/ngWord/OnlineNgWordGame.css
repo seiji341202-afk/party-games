@@ -1,0 +1,381 @@
+.ng-word-game {
+  width: 100%;
+}
+
+.ng-word-card {
+  display: grid;
+  gap: 18px;
+}
+
+/* ===== 基本文 ===== */
+
+.ng-word-lead,
+.ng-word-message,
+.ng-word-hidden {
+  margin: 0;
+  color: #cbd5e1;
+  font-weight: 800;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.ng-word-message {
+  color: #facc15;
+}
+
+.ng-word-hidden {
+  padding: 12px 14px;
+  border-radius: 16px;
+  color: #fef3c7;
+  background: rgba(250, 204, 21, 0.09);
+  border: 1px solid rgba(250, 204, 21, 0.22);
+}
+
+/* ===== 情報カード ===== */
+
+.ng-word-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ng-word-info-grid > div {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.055);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.ng-word-info-grid span {
+  color: #94a3b8;
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.ng-word-info-grid strong {
+  color: #f8fafc;
+  font-size: 1.25rem;
+}
+
+/* ===== テーマ ===== */
+
+.ng-word-theme-box {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at top, rgba(244, 63, 94, 0.16), transparent 62%),
+    rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    0 14px 28px rgba(0,0,0,0.16);
+}
+
+.ng-word-theme-box span {
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #111827;
+  background: linear-gradient(135deg, #facc15, #fb923c);
+  font-size: 0.72rem;
+  font-weight: 1000;
+}
+
+.ng-word-theme-box strong {
+  color: #ffe4e6;
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+
+/* ===== NG一覧 ===== */
+
+.ng-word-list {
+  display: grid;
+  gap: 10px;
+}
+
+.ng-word-list h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.ng-word-player-row,
+.ng-word-result-row,
+.ng-word-score-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 13px 14px;
+  border-radius: 17px;
+  background: rgba(255,255,255,0.055);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.ng-word-player-row strong,
+.ng-word-result-row strong,
+.ng-word-score-row strong {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #f8fafc;
+}
+
+.ng-word-player-row span,
+.ng-word-result-row span {
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #111827;
+  background: linear-gradient(135deg, #facc15, #fb923c);
+  font-size: 0.86rem;
+  font-weight: 1000;
+  white-space: nowrap;
+}
+
+.ng-word-player-row em,
+.ng-word-result-row em,
+.ng-word-score-row em {
+  font-style: normal;
+  color: #bfdbfe;
+  font-size: 0.82rem;
+  font-weight: 1000;
+  white-space: nowrap;
+}
+
+.ng-word-player-row.out,
+.ng-word-result-row.out {
+  opacity: 0.75;
+  border-color: rgba(248, 113, 113, 0.36);
+  background:
+    radial-gradient(circle at top, rgba(248, 113, 113, 0.12), transparent 64%),
+    rgba(248, 113, 113, 0.08);
+}
+
+.ng-word-player-row.out span,
+.ng-word-result-row.out span {
+  background: linear-gradient(135deg, #f87171, #dc2626);
+  color: white;
+}
+
+.ng-word-result-row.safe {
+  border-color: rgba(74, 222, 128, 0.34);
+  background:
+    radial-gradient(circle at top, rgba(74, 222, 128, 0.13), transparent 64%),
+    rgba(74, 222, 128, 0.07);
+}
+
+/* ===== 生存状況 ===== */
+
+.ng-word-status-box {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: 15px;
+  border-radius: 20px;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, rgba(56, 189, 248, 0.14), transparent 62%),
+    rgba(56, 189, 248, 0.07);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+.ng-word-status-box span,
+.ng-word-status-box small {
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.ng-word-status-box strong {
+  color: #f8fafc;
+  font-size: 1.7rem;
+  line-height: 1.1;
+}
+
+/* ===== アウト表示 ===== */
+
+.ng-word-out-box {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 22px;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, rgba(248, 113, 113, 0.18), transparent 62%),
+    rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.28);
+}
+
+.ng-word-out-box h2,
+.ng-word-out-box p {
+  margin: 0;
+}
+
+/* ===== 結果 ===== */
+
+.ng-word-result-list,
+.ng-word-score-list {
+  display: grid;
+  gap: 10px;
+}
+
+.ng-word-score-row {
+  grid-template-columns: auto 1fr auto;
+}
+
+.ng-word-score-row span {
+  color: #111827;
+  background: linear-gradient(135deg, #facc15, #fb923c);
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 1000;
+  white-space: nowrap;
+}
+
+/* ===== 優勝 ===== */
+
+.ng-word-winner-box {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 18px;
+  border-radius: 24px;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, rgba(250, 204, 21, 0.22), transparent 62%),
+    rgba(250, 204, 21, 0.09);
+  border: 1px solid rgba(250, 204, 21, 0.32);
+  box-shadow: 0 16px 34px rgba(0,0,0,0.2);
+}
+
+.ng-word-winner-box span {
+  color: #facc15;
+  font-size: 0.82rem;
+  font-weight: 1000;
+  letter-spacing: 0.15em;
+}
+
+.ng-word-winner-box strong {
+  color: #fef3c7;
+  font-size: clamp(1.3rem, 7vw, 2.1rem);
+  line-height: 1.25;
+}
+
+.ng-word-winner-box p {
+  margin: 0;
+  color: #bfdbfe;
+  font-size: 1.1rem;
+  font-weight: 1000;
+}
+
+/* ===== ボタン調整 ===== */
+
+.ng-word-game .large-btn {
+  min-height: 58px;
+  border-radius: 18px;
+  font-weight: 1000;
+}
+
+/* ===== スマホ ===== */
+
+@media (max-width: 520px) {
+  .ng-word-card {
+    gap: 15px;
+  }
+
+  .ng-word-info-grid {
+    gap: 8px;
+  }
+
+  .ng-word-info-grid > div {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .ng-word-player-row,
+  .ng-word-result-row,
+  .ng-word-score-row {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 15px;
+  }
+
+  .ng-word-player-row span,
+  .ng-word-result-row span {
+    grid-column: 1 / -1;
+    width: fit-content;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .ng-word-player-row em,
+  .ng-word-result-row em {
+    justify-self: end;
+  }
+
+  .ng-word-score-row span {
+    grid-column: auto;
+  }
+
+  .ng-word-theme-box {
+    padding: 14px;
+    border-radius: 19px;
+  }
+
+  .ng-word-theme-box strong {
+    font-size: 1rem;
+  }
+}
+
+.ng-word-timer-box {
+  display: grid;
+  gap: 9px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.055);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.ng-word-timer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.ng-word-timer-header span {
+  color: #cbd5e1;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.ng-word-timer-header strong {
+  color: #facc15;
+  font-size: 1.4rem;
+  font-weight: 1000;
+  font-variant-numeric: tabular-nums;
+}
+
+.ng-word-timer-track {
+  height: 16px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.ng-word-timer-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #22c55e, #facc15, #ef4444);
+  transition: width 0.45s linear;
+}

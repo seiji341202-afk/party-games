@@ -1,0 +1,378 @@
+.instabile-tower-game {
+  width: 100%;
+}
+
+/* ===== メニュー ===== */
+
+.instabile-menu-card {
+  display: grid;
+  gap: 14px;
+  border-color: rgba(245, 158, 11, 0.35);
+  background:
+    radial-gradient(circle at top left, rgba(245, 158, 11, 0.18), transparent 38%),
+    radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.12), transparent 42%),
+    rgba(17, 24, 39, 0.92);
+}
+
+.instabile-menu-card p {
+  color: #cbd5e1;
+}
+
+.instabile-mode-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.instabile-mode-actions button {
+  min-height: 56px;
+  font-weight: 900;
+}
+
+/* ===== ステータス ===== */
+
+.instabile-status-card {
+  display: grid;
+  gap: 12px;
+  border-color: rgba(56, 189, 248, 0.32);
+  background:
+    radial-gradient(circle at top, rgba(56, 189, 248, 0.14), transparent 42%),
+    rgba(17, 24, 39, 0.92);
+}
+
+.instabile-status-card h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 7vw, 2.4rem);
+}
+
+.instabile-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.instabile-stat-grid > div {
+  display: grid;
+  gap: 3px;
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+}
+
+.instabile-stat-grid span {
+  color: #cbd5e1;
+  font-size: 0.72rem;
+}
+
+.instabile-stat-grid strong {
+  color: #f8fafc;
+  font-size: 1.2rem;
+}
+
+.instabile-versus-score {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.instabile-versus-score span {
+  padding: 9px 10px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: #fef3c7;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ===== プレイ画面 ===== */
+
+.instabile-play-card {
+  display: grid;
+  gap: 12px;
+  padding: 10px;
+  border-color: rgba(34, 197, 94, 0.28);
+  background:
+    radial-gradient(circle at top, rgba(34, 197, 94, 0.12), transparent 40%),
+    rgba(17, 24, 39, 0.92);
+}
+
+.instabile-play-header {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.instabile-play-header > div {
+  display: grid;
+  gap: 3px;
+  padding: 9px 8px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.08);
+  min-width: 0;
+}
+
+.instabile-play-header span {
+  color: #cbd5e1;
+  font-size: 0.7rem;
+}
+
+.instabile-play-header strong {
+  color: #f8fafc;
+  font-size: 0.82rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ===== ブロック選択 ===== */
+
+.instabile-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.instabile-choice-button {
+  min-width: 0;
+  min-height: 74px;
+  padding: 8px 5px;
+  border-radius: 15px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025));
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #e5e7eb;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.03),
+    0 8px 18px rgba(0,0,0,0.18);
+}
+
+.instabile-choice-button.selected {
+  border-color: rgba(245, 158, 11, 0.85);
+  background:
+    radial-gradient(circle at top, rgba(245, 158, 11, 0.20), transparent 48%),
+    rgba(245, 158, 11, 0.10);
+  box-shadow:
+    0 0 0 2px rgba(245, 158, 11, 0.16),
+    0 10px 22px rgba(0,0,0,0.22);
+}
+
+.instabile-choice-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.instabile-choice-shape {
+  display: block;
+  width: 36px;
+  height: 20px;
+  border-radius: 5px;
+  border: 2px solid rgba(255,255,255,0.7);
+  box-shadow:
+    inset 0 0 0 1px rgba(15, 23, 42, 0.18),
+    0 4px 8px rgba(0,0,0,0.25);
+}
+
+.instabile-choice-shape.circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+}
+
+.instabile-choice-button strong {
+  font-size: 0.78rem;
+  line-height: 1.1;
+}
+
+.instabile-choice-button small {
+  color: #cbd5e1;
+  font-size: 0.62rem;
+  line-height: 1.1;
+}
+
+/* ===== Matter.js 表示領域 ===== */
+
+.instabile-canvas-wrap {
+  width: 100%;
+  max-width: 390px;
+  aspect-ratio: 360 / 560;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(30, 41, 59, 0.96)),
+    radial-gradient(circle at top, rgba(56, 189, 248, 0.15), transparent 40%);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.04),
+    inset 0 -40px 80px rgba(0,0,0,0.22),
+    0 16px 32px rgba(0,0,0,0.3);
+}
+
+button.instabile-canvas-wrap {
+  display: block;
+  padding: 0;
+  appearance: none;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+button.instabile-canvas-wrap:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.instabile-canvas-wrap.tap-ready {
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.04),
+    inset 0 -40px 80px rgba(0,0,0,0.22),
+    0 0 0 2px rgba(56, 189, 248, 0.12),
+    0 16px 32px rgba(0,0,0,0.3);
+}
+
+.instabile-canvas-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  pointer-events: none;
+}
+
+/* ===== 操作 ===== */
+
+.instabile-control-panel {
+  display: grid;
+  gap: 8px;
+}
+
+.instabile-control-panel .secondary-btn {
+  min-height: 48px;
+  font-weight: 900;
+}
+
+.instabile-tap-guide {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.84rem;
+  text-align: center;
+  line-height: 1.45;
+}
+
+/* ===== 結果 ===== */
+
+.instabile-result-box {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at top, rgba(239, 68, 68, 0.18), transparent 40%),
+    rgba(15, 23, 42, 0.84);
+  border: 1px solid rgba(239, 68, 68, 0.32);
+}
+
+.instabile-result-box h3 {
+  margin: 0;
+  font-size: clamp(1.4rem, 6vw, 2rem);
+}
+
+.instabile-result-box p {
+  color: #cbd5e1;
+  margin: 0;
+}
+
+/* ===== スマホ調整 ===== */
+
+@media (max-width: 460px) {
+  .instabile-status-card,
+  .instabile-play-card,
+  .instabile-menu-card {
+    border-radius: 18px;
+  }
+
+  .instabile-stat-grid {
+    gap: 6px;
+  }
+
+  .instabile-stat-grid > div {
+    padding: 8px 5px;
+  }
+
+  .instabile-stat-grid span {
+    font-size: 0.62rem;
+  }
+
+  .instabile-stat-grid strong {
+    font-size: 1rem;
+  }
+
+  .instabile-versus-score {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .instabile-play-header {
+    gap: 6px;
+  }
+
+  .instabile-play-header > div {
+    padding: 8px 5px;
+  }
+
+  .instabile-play-header span {
+    font-size: 0.6rem;
+  }
+
+  .instabile-play-header strong {
+    font-size: 0.7rem;
+  }
+
+  .instabile-choice-grid {
+    gap: 5px;
+  }
+
+  .instabile-choice-button {
+    min-height: 66px;
+    padding: 7px 3px;
+    border-radius: 13px;
+  }
+
+  .instabile-choice-shape {
+    width: 30px;
+    height: 17px;
+  }
+
+  .instabile-choice-shape.circle {
+    width: 24px;
+    height: 24px;
+  }
+
+  .instabile-choice-button strong {
+    font-size: 0.68rem;
+  }
+
+  .instabile-choice-button small {
+    font-size: 0.52rem;
+  }
+
+  .instabile-canvas-wrap {
+    max-width: 100%;
+    border-radius: 16px;
+  }
+
+  .instabile-control-panel .secondary-btn {
+    min-height: 46px;
+    font-size: 0.9rem;
+  }
+
+  .instabile-tap-guide {
+    font-size: 0.76rem;
+  }
+}

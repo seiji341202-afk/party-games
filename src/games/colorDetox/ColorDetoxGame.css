@@ -1,0 +1,279 @@
+.color-detox-game .color-question-card {
+  border-color: rgba(236, 72, 153, 0.35);
+}
+
+/* ===== 上部3列固定 ===== */
+
+.color-detox-game .color-detox-stats-grid {
+  position: sticky;
+  top: calc(8px + env(safe-area-inset-top));
+  z-index: 20;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px;
+  padding: 6px 0;
+  background: rgba(2, 6, 23, 0.88);
+  backdrop-filter: blur(12px);
+}
+
+.color-detox-game .color-detox-stats-grid .stat-card {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.03));
+  padding: 10px 8px;
+  min-width: 0;
+}
+
+.color-detox-game .color-detox-stats-grid .stat-label {
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+.color-detox-game .color-detox-stats-grid .stat-value {
+  font-size: 1.1rem;
+  line-height: 1.1;
+}
+
+.color-detox-game .color-detox-stats-grid .stat-note {
+  font-size: 0.66rem;
+}
+
+/* ===== 問題表示 ===== */
+
+.color-question-display {
+  min-height: 220px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at top, rgba(236, 72, 153, 0.16), transparent 36%),
+    rgba(255,255,255,0.04);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  gap: 22px;
+  padding: 28px 16px;
+  text-align: center;
+}
+
+.color-start-panel {
+  min-height: 220px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at top, rgba(245, 158, 11, 0.18), transparent 40%),
+    rgba(255,255,255,0.04);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  display: grid;
+  place-items: center;
+  gap: 22px;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.color-start-panel p {
+  color: #e5e7eb;
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+.color-start-btn {
+  width: min(100%, 320px);
+}
+
+.color-word {
+  font-size: clamp(3.8rem, 18vw, 7rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.color-instruction {
+  min-width: 120px;
+  border-radius: 999px;
+  padding: 10px 18px;
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.08);
+  font-weight: 800;
+  font-size: clamp(1.4rem, 7vw, 2.4rem);
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.color-answer-note {
+  margin: 12px 0 0;
+  color: #cbd5e1;
+  text-align: center;
+}
+
+.answer-details {
+  border-radius: 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+}
+
+.answer-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #fcd34d;
+}
+
+.answer-details p {
+  margin: 10px 0 0;
+  color: #e5e7eb;
+}
+
+/* ===== 開閉カード ===== */
+
+.color-fold-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.color-fold-card summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 14px;
+  font-weight: 800;
+  color: #fcd34d;
+  background: rgba(255,255,255,0.03);
+}
+
+.color-fold-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.color-fold-card[open] summary {
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.color-fold-card > .score-card-grid,
+.color-fold-card > .color-palette-list {
+  margin: 14px;
+}
+
+/* ===== 得点 ===== */
+
+.score-card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.score-player-card {
+  flex: 1 1 150px;
+  min-width: 140px;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.04);
+}
+
+.score-player-card strong {
+  font-size: 1rem;
+}
+
+.score-player-card span {
+  color: #cbd5e1;
+}
+
+.score-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.score-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.25rem;
+}
+
+.score-btn:disabled,
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ===== 使用中の色 ===== */
+
+.color-palette-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.color-palette-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+}
+
+.color-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  flex: 0 0 auto;
+}
+
+@media (min-width: 700px) {
+  .color-question-display,
+  .color-start-panel {
+    min-height: 280px;
+  }
+
+  .color-palette-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 460px) {
+  .color-detox-game .color-detox-stats-grid {
+    position: sticky;
+    top: calc(8px + env(safe-area-inset-top));
+    z-index: 20;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 7px;
+    padding: 6px 0;
+    background: rgba(2, 6, 23, 0.88);
+    backdrop-filter: blur(12px);
+  }
+
+  .color-detox-game .color-detox-stats-grid .stat-card {
+    padding: 10px 7px;
+  }
+
+  .color-detox-game .color-detox-stats-grid .stat-label {
+    font-size: 0.68rem;
+  }
+
+  .color-detox-game .color-detox-stats-grid .stat-value {
+    font-size: 1rem;
+  }
+
+  .color-question-display,
+  .color-start-panel {
+    min-height: 190px;
+    padding: 20px 12px;
+    gap: 18px;
+  }
+
+  .color-word {
+    font-size: clamp(3rem, 16vw, 5rem);
+  }
+
+  .color-instruction {
+    min-width: 100px;
+    padding: 8px 14px;
+    font-size: clamp(1.2rem, 6vw, 1.8rem);
+  }
+
+  .color-start-panel p {
+    font-size: 0.92rem;
+  }
+}

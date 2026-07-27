@@ -1,0 +1,436 @@
+.online-budget-game {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.online-budget-card {
+  width: min(100%, 760px);
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top left, rgba(250, 204, 21, 0.14), transparent 38%),
+    radial-gradient(circle at bottom right, rgba(249, 115, 22, 0.12), transparent 42%),
+    rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(255,255,255,.1);
+  color: #f8fafc;
+}
+
+.online-budget-card.wide {
+  width: min(100%, 980px);
+}
+
+.online-budget-eyebrow {
+  margin: 0;
+  color: #facc15;
+  font-size: .8rem;
+  letter-spacing: .15em;
+  font-weight: 900;
+}
+
+.online-budget-card h2 {
+  margin: 0;
+}
+
+.online-budget-card p {
+  margin: 0;
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+.online-budget-primary-btn {
+  width: 100%;
+  min-height: 54px;
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #facc15, #f97316);
+  color: #111827;
+  font-weight: 1000;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.online-budget-primary-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.online-budget-message {
+  text-align: center;
+  color: #cbd5e1;
+}
+
+/* ルール */
+
+.online-budget-rule-box {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.05);
+}
+
+.online-budget-rule-box span {
+  color: #facc15;
+  font-weight: 900;
+}
+
+.online-budget-rule-box img {
+  width: 100%;
+  display: block;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+/* ラウンド選択 */
+
+.online-budget-round-select {
+  display: grid;
+  gap: 10px;
+}
+
+.online-budget-round-select span {
+  color: #cbd5e1;
+  font-weight: 900;
+}
+
+.online-budget-round-select div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.online-budget-round-select button {
+  min-height: 48px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 14px;
+  background: rgba(255,255,255,.06);
+  color: #f8fafc;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.online-budget-round-select button.active {
+  background: #facc15;
+  color: #111827;
+}
+
+.online-budget-round-select button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* プレイヤー */
+
+.online-budget-player-list,
+.online-budget-score-list,
+.online-budget-result-list {
+  display: grid;
+  gap: 10px;
+}
+
+.online-budget-player,
+.online-budget-score-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.06);
+}
+
+.online-budget-player span,
+.online-budget-score-row span {
+  font-weight: 900;
+}
+
+.online-budget-player small {
+  color: #cbd5e1;
+}
+
+.online-budget-score-row strong {
+  color: #facc15;
+}
+
+/* 情報ボックス */
+
+.online-budget-host-box,
+.online-budget-secret-box,
+.online-budget-topic-box,
+.online-budget-winner-box {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+}
+
+.online-budget-host-box span,
+.online-budget-secret-box span,
+.online-budget-topic-box span,
+.online-budget-winner-box span {
+  color: #94a3b8;
+  font-size: .8rem;
+  font-weight: 900;
+}
+
+.online-budget-host-box strong,
+.online-budget-secret-box strong,
+.online-budget-topic-box strong {
+  font-size: 1.25rem;
+}
+
+.online-budget-secret-box {
+  background: rgba(250,204,21,.11);
+  border-color: rgba(250,204,21,.24);
+}
+
+.online-budget-secret-box small {
+  color: #fde68a;
+}
+
+/* タイマー */
+
+.online-budget-timer {
+  justify-self: center;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: rgba(250,204,21,.14);
+  color: #facc15;
+  font-size: 2rem;
+  font-weight: 1000;
+}
+
+/* 円グラフ */
+
+.online-budget-pie-wrap {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+}
+
+.online-budget-pie {
+  width: min(260px, 70vw);
+  height: min(260px, 70vw);
+  border-radius: 999px;
+  transform: rotate(-90deg);
+}
+
+.online-budget-pie-slice {
+  fill: transparent;
+  stroke-width: 32;
+}
+
+.online-budget-pie-slice.slice-0 { stroke: #f97316; }
+.online-budget-pie-slice.slice-1 { stroke: #3b82f6; }
+.online-budget-pie-slice.slice-2 { stroke: #22c55e; }
+.online-budget-pie-slice.slice-3 { stroke: #eab308; }
+.online-budget-pie-slice.slice-4 { stroke: #ec4899; }
+
+.online-budget-pie-legend {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.online-budget-pie-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.06);
+  font-weight: 900;
+}
+
+.online-budget-pie-legend i {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+}
+
+.online-budget-pie-legend i.slice-0 { background: #f97316; }
+.online-budget-pie-legend i.slice-1 { background: #3b82f6; }
+.online-budget-pie-legend i.slice-2 { background: #22c55e; }
+.online-budget-pie-legend i.slice-3 { background: #eab308; }
+.online-budget-pie-legend i.slice-4 { background: #ec4899; }
+
+/* 配分入力 */
+
+.online-budget-allocation-list {
+  display: grid;
+  gap: 10px;
+}
+
+.online-budget-allocation-row {
+  display: grid;
+  grid-template-columns: 1fr 44px 80px 44px 24px;
+  gap: 8px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.06);
+}
+
+.online-budget-allocation-row span {
+  font-weight: 900;
+}
+
+.online-budget-allocation-row button {
+  height: 40px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 1000;
+  cursor: pointer;
+}
+
+.online-budget-allocation-row button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.online-budget-allocation-row input {
+  height: 40px;
+  border: none;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.online-budget-allocation-row input:disabled {
+  opacity: .7;
+  color: #111827;
+}
+
+/* 合計 */
+
+.online-budget-total {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 16px;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 1000;
+}
+
+.online-budget-total.ok {
+  background: rgba(34,197,94,.16);
+  color: #4ade80;
+}
+
+.online-budget-total.ng {
+  background: rgba(239,68,68,.16);
+  color: #fca5a5;
+}
+
+.online-budget-total small {
+  font-size: .9rem;
+  color: #cbd5e1;
+}
+
+/* 結果 */
+
+.online-budget-result-row {
+  display: grid;
+  gap: 5px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.06);
+}
+
+.online-budget-result-row strong {
+  font-weight: 900;
+}
+
+.online-budget-result-row span {
+  color: #cbd5e1;
+}
+
+.online-budget-result-row small {
+  font-weight: 900;
+  color: #fca5a5;
+}
+
+.online-budget-result-row.achieved {
+  background: rgba(34,197,94,.14);
+}
+
+.online-budget-result-row.achieved small {
+  color: #4ade80;
+}
+
+/* 勝者 */
+
+.online-budget-winner-box {
+  text-align: center;
+  background: rgba(250,204,21,.12);
+}
+
+.online-budget-winner-box strong {
+  color: #facc15;
+  font-size: clamp(1.8rem, 7vw, 3rem);
+}
+
+/* スマホ */
+
+@media (max-width: 640px) {
+  .online-budget-game {
+    padding: 10px;
+  }
+
+  .online-budget-card {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .online-budget-pie-legend {
+    grid-template-columns: 1fr;
+  }
+
+  .online-budget-allocation-row {
+    grid-template-columns: 1fr 38px 64px 38px 20px;
+    gap: 6px;
+  }
+
+  .online-budget-score-row,
+  .online-budget-player {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ルール */
+
+.online-budget-rule-box {
+  display: block;
+  width: calc(100% + 48px);
+  margin: 0 -24px 20px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.online-budget-rule-box span {
+  display: none;
+}
+
+.online-budget-rule-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}

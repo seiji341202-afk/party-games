@@ -1,0 +1,920 @@
+.frontline-seven-game {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top, rgba(239, 68, 68, 0.08), transparent 30%),
+    linear-gradient(180deg, #071018 0%, #0f172a 100%);
+}
+
+/* ===== タイトル ===== */
+
+.frontline-title-card {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.frontline-title-card h2 {
+  margin: 4px 0 10px;
+  font-size: clamp(2rem, 8vw, 3rem);
+}
+
+.frontline-title-card p {
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+.frontline-title-card .primary-btn {
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* ===== テーブル全体 ===== */
+
+.frontline-table {
+  min-height: auto;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  gap: 6px;
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,0.03), transparent 45%),
+    linear-gradient(180deg, #0b1220 0%, #111827 100%);
+}
+
+/* ===== ターン開始演出 ===== */
+
+.frontline-turn-banner {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, rgba(15,23,42,0.34), rgba(2,6,23,0.82));
+}
+
+.frontline-turn-banner-inner {
+  min-width: min(82vw, 340px);
+  padding: 28px 24px;
+  border-radius: 28px;
+  background:
+    linear-gradient(145deg, rgba(30,41,59,0.96), rgba(15,23,42,0.98));
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  box-shadow:
+    0 24px 60px rgba(0,0,0,0.42),
+    inset 0 0 0 1px rgba(255,255,255,0.05);
+  display: grid;
+  gap: 10px;
+  text-align: center;
+  animation: frontlineTurnPopup 1.4s ease both;
+}
+
+.frontline-turn-banner-inner span {
+  color: #fcd34d;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.frontline-turn-banner-inner strong {
+  font-size: clamp(2rem, 10vw, 3.8rem);
+  line-height: 1;
+  color: #f8fafc;
+}
+
+@keyframes frontlineTurnPopup {
+  0% {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+
+  18% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  78% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+/* ===== プレイヤーゾーン ===== */
+
+.frontline-player-zone {
+  padding: 8px;
+  overflow: hidden;
+}
+
+.frontline-player-zone.top {
+  transform: rotate(180deg);
+}
+
+.frontline-player-inner {
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+  backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    0 10px 24px rgba(0,0,0,0.22);
+}
+
+.frontline-player-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.frontline-player-label {
+  margin: 0 0 2px;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: #94a3b8;
+}
+
+.frontline-player-status h3 {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.frontline-status-values {
+  display: grid;
+  gap: 4px;
+  justify-items: end;
+}
+
+.frontline-life {
+  color: #f87171;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  font-weight: 900;
+}
+
+.frontline-shield {
+  color: #93c5fd;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.frontline-shield span {
+  margin-left: 4px;
+  color: #cbd5e1;
+}
+
+.frontline-weak-badge {
+  display: grid;
+  gap: 2px;
+  padding: 5px 7px;
+  border-radius: 10px;
+  background: rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  text-align: center;
+}
+
+.frontline-weak-badge strong {
+  font-size: 0.62rem;
+  color: #f5d0fe;
+}
+
+.frontline-weak-badge span {
+  font-size: 0.58rem;
+  color: #e9d5ff;
+}
+
+.frontline-normal-badge {
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.28);
+  color: #bbf7d0;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+/* ===== 手札エリア ===== */
+
+.frontline-hand-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+
+.frontline-hold-btn {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background:
+    linear-gradient(135deg, #38bdf8, #2563eb);
+  color: white;
+  font-weight: 800;
+  border: none;
+  font-size: 0.76rem;
+}
+
+.frontline-hold-btn.active {
+  background:
+    linear-gradient(135deg, #f59e0b, #f97316);
+  color: #111827;
+}
+
+.frontline-hold-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.frontline-ready-badge {
+  min-width: 86px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #cbd5e1;
+}
+
+.frontline-ready-badge.ready {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(34, 197, 94, 0.35);
+  color: #bbf7d0;
+}
+
+.frontline-hand-row {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.frontline-hand-row::-webkit-scrollbar {
+  display: none;
+}
+
+.frontline-hand-slot {
+  flex: 0 0 76px;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.frontline-hand-slot:disabled {
+  opacity: 1;
+}
+
+.frontline-hand-slot.selected {
+  transform: translateY(-4px);
+}
+
+/* ===== カード ===== */
+
+.frontline-card,
+.frontline-card-back {
+  position: relative;
+  width: 76px;
+  aspect-ratio: 5 / 7;
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+.frontline-card {
+  background:
+    linear-gradient(145deg, #ffffff, #e2e8f0);
+  color: #111827;
+  border: 2px solid rgba(255,255,255,0.45);
+  box-shadow:
+    0 10px 20px rgba(0,0,0,0.24),
+    inset 0 0 0 2px rgba(15, 23, 42, 0.08);
+  display: grid;
+  place-items: center;
+}
+
+.frontline-card.large {
+  width: min(30vw, 120px);
+}
+
+.frontline-card.red {
+  color: #dc2626;
+}
+
+.frontline-card.black {
+  color: #111827;
+}
+
+.frontline-card.attack {
+  box-shadow:
+    0 0 0 2px rgba(239, 68, 68, 0.24),
+    0 10px 20px rgba(239, 68, 68, 0.18);
+}
+
+.frontline-card.counter {
+  box-shadow:
+    0 0 0 2px rgba(168, 85, 247, 0.24),
+    0 10px 20px rgba(168, 85, 247, 0.18);
+}
+
+.frontline-card.guard {
+  box-shadow:
+    0 0 0 2px rgba(59, 130, 246, 0.24),
+    0 10px 20px rgba(59, 130, 246, 0.18);
+}
+
+.frontline-card.break {
+  box-shadow:
+    0 0 0 2px rgba(245, 158, 11, 0.24),
+    0 10px 20px rgba(245, 158, 11, 0.18);
+}
+
+.frontline-card-corner {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.frontline-card-corner.top {
+  top: 6px;
+  left: 6px;
+}
+
+.frontline-card-corner.bottom {
+  right: 6px;
+  bottom: 6px;
+  transform: rotate(180deg);
+}
+
+.frontline-card-corner strong {
+  font-size: 0.62rem;
+}
+
+.frontline-card-corner span {
+  font-size: 0.58rem;
+}
+
+.frontline-card-main {
+  font-size: 1.42rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.frontline-card-role {
+  position: absolute;
+  bottom: 10px;
+  left: 7px;
+  right: 7px;
+  display: grid;
+  gap: 1px;
+  text-align: center;
+}
+
+.frontline-card-role strong {
+  font-size: 0.6rem;
+}
+
+.frontline-card-role span {
+  font-size: 0.5rem;
+}
+
+.frontline-card-back {
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,0.06), transparent 42%),
+    linear-gradient(135deg, #1e293b, #0f172a);
+  border: 3px solid rgba(255,255,255,0.88);
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 1.35rem;
+  box-shadow:
+    0 10px 22px rgba(0,0,0,0.26);
+}
+
+/* ===== 中央バトル ===== */
+
+.frontline-battle-zone {
+  position: relative;
+  z-index: 5;
+  padding: 7px 8px;
+  display: grid;
+  gap: 6px;
+  align-content: center;
+  background:
+    radial-gradient(circle at center, rgba(245, 158, 11, 0.08), transparent 45%),
+    linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.02));
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ===== 中央・上下両対応ミニ情報 ===== */
+
+.frontline-mirror-info {
+  display: grid;
+  gap: 5px;
+  padding: 7px 8px;
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.72));
+  border: 1px solid rgba(245, 158, 11, 0.24);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.03),
+    0 8px 18px rgba(0,0,0,0.16);
+  text-align: center;
+}
+
+.frontline-mirror-info.flipped {
+  transform: rotate(180deg);
+}
+
+.frontline-mirror-row {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.frontline-mirror-row span {
+  color: #fcd34d;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  font-weight: 900;
+}
+
+.frontline-mirror-row strong {
+  color: #f8fafc;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.frontline-mini-ready-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.6rem;
+  font-weight: 900;
+}
+
+.frontline-mini-ready-row span {
+  padding: 5px 6px;
+  border-radius: 999px;
+  color: #cbd5e1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.frontline-mini-ready-row span.ready {
+  color: #bbf7d0;
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.frontline-mini-ready-row b {
+  color: #fcd34d;
+  font-size: 0.7rem;
+}
+
+.frontline-mini-affinity {
+  display: grid;
+  gap: 1px;
+  color: #cbd5e1;
+}
+
+.frontline-mini-affinity strong {
+  color: #fcd34d;
+  font-size: 0.58rem;
+}
+
+.frontline-mini-affinity span {
+  font-size: 0.62rem;
+}
+
+.frontline-mini-affinity small {
+  color: #94a3b8;
+  font-size: 0.52rem;
+}
+
+/* 旧クラスが残っていても崩れないように */
+.frontline-affinity-mini {
+  display: none;
+}
+
+.frontline-battle-ready {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  text-align: center;
+  padding: 2px 0;
+}
+
+.frontline-battle-ready h3 {
+  margin: 0;
+  color: #f8fafc;
+}
+
+.frontline-ready-line {
+  width: 100%;
+  max-width: 240px;
+  padding: 9px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  font-weight: 900;
+  color: #cbd5e1;
+}
+
+.frontline-ready-line.ready {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(34, 197, 94, 0.35);
+  color: #bbf7d0;
+}
+
+.frontline-vs {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #fcd34d;
+  letter-spacing: 0.12em;
+}
+
+.frontline-vs.big {
+  font-size: 1.35rem;
+}
+
+.frontline-battle-note {
+  color: #94a3b8;
+  font-size: 0.68rem;
+  margin: 0;
+}
+
+.frontline-reveal-btn {
+  width: 100%;
+  max-width: 240px;
+}
+
+/* ===== 結果 ===== */
+
+.frontline-battle-result {
+  display: grid;
+  gap: 10px;
+}
+
+.frontline-reveal-cards {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.frontline-reveal-cards > div {
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+  text-align: center;
+}
+
+.frontline-judge-box {
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+}
+
+.frontline-judge-box span {
+  color: #fcd34d;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.frontline-judge-box h3 {
+  margin: 4px 0;
+  font-size: 1.2rem;
+}
+
+.frontline-judge-box p {
+  margin: 0;
+  color: #e5e7eb;
+}
+
+.frontline-life-after {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.frontline-life-after div {
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  text-align: center;
+}
+
+.frontline-life-after strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.frontline-life-after span {
+  color: #f87171;
+  font-weight: 900;
+}
+
+.frontline-detail-log {
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 10px;
+}
+
+.frontline-detail-log summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: #fcd34d;
+}
+
+.frontline-detail-log p {
+  margin: 8px 0 0;
+  color: #e5e7eb;
+  line-height: 1.5;
+}
+
+/* ===== GAME OVER ===== */
+
+.frontline-gameover {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  text-align: center;
+}
+
+.frontline-gameover h2 {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 3rem);
+}
+
+/* ===== 高さが狭い端末向け ===== */
+
+@media (max-height: 780px) {
+  .frontline-table {
+    gap: 4px;
+  }
+
+  .frontline-player-zone {
+    padding: 5px;
+  }
+
+  .frontline-player-inner {
+    padding: 7px;
+    gap: 6px;
+    border-radius: 16px;
+  }
+
+  .frontline-player-status h3 {
+    font-size: 0.82rem;
+  }
+
+  .frontline-life {
+    font-size: 0.68rem;
+  }
+
+  .frontline-shield {
+    font-size: 0.6rem;
+  }
+
+  .frontline-hold-btn {
+    min-height: 30px;
+    padding: 0 10px;
+    font-size: 0.68rem;
+  }
+
+  .frontline-ready-badge {
+    min-width: 76px;
+    padding: 5px 6px;
+    font-size: 0.56rem;
+  }
+
+  .frontline-hand-slot {
+    flex: 0 0 66px;
+  }
+
+  .frontline-card,
+  .frontline-card-back {
+    width: 66px;
+    border-radius: 11px;
+  }
+
+  .frontline-card-main {
+    font-size: 1.18rem;
+  }
+
+  .frontline-card-role strong {
+    font-size: 0.52rem;
+  }
+
+  .frontline-card-role span {
+    font-size: 0.44rem;
+  }
+
+  .frontline-battle-zone {
+    padding: 5px 6px;
+    gap: 5px;
+  }
+
+  .frontline-mirror-info {
+    padding: 6px;
+    gap: 4px;
+    border-radius: 12px;
+  }
+
+  .frontline-mirror-row strong {
+    font-size: 0.9rem;
+  }
+
+  .frontline-mini-affinity small {
+    display: none;
+  }
+}
+
+/* ===== スマホ調整 ===== */
+
+@media (max-width: 520px) {
+  .frontline-table {
+    min-height: auto;
+    grid-template-rows: auto auto auto;
+    gap: 5px;
+  }
+
+  .frontline-player-zone {
+    padding: 5px;
+  }
+
+  .frontline-player-inner {
+    padding: 7px;
+    gap: 7px;
+    border-radius: 16px;
+  }
+
+  .frontline-player-status {
+    gap: 6px;
+  }
+
+  .frontline-player-status h3 {
+    font-size: 0.84rem;
+  }
+
+  .frontline-life {
+    font-size: 0.68rem;
+  }
+
+  .frontline-shield {
+    font-size: 0.6rem;
+  }
+
+  .frontline-weak-badge {
+    padding: 4px 6px;
+  }
+
+  .frontline-ready-badge {
+    min-width: 76px;
+    padding: 5px 6px;
+    font-size: 0.56rem;
+  }
+
+  .frontline-hold-btn {
+    min-height: 30px;
+    padding: 0 10px;
+    font-size: 0.68rem;
+  }
+
+  .frontline-hand-row {
+    gap: 6px;
+  }
+
+  .frontline-hand-slot {
+    flex: 0 0 66px;
+  }
+
+  .frontline-card,
+  .frontline-card-back {
+    width: 66px;
+    border-radius: 11px;
+  }
+
+  .frontline-card.large {
+    width: min(30vw, 108px);
+  }
+
+  .frontline-card-corner.top {
+    top: 5px;
+    left: 5px;
+  }
+
+  .frontline-card-corner.bottom {
+    right: 5px;
+    bottom: 5px;
+  }
+
+  .frontline-card-corner strong {
+    font-size: 0.52rem;
+  }
+
+  .frontline-card-corner span {
+    font-size: 0.48rem;
+  }
+
+  .frontline-card-main {
+    font-size: 1.18rem;
+  }
+
+  .frontline-card-role {
+    bottom: 8px;
+    left: 6px;
+    right: 6px;
+  }
+
+  .frontline-card-role strong {
+    font-size: 0.52rem;
+  }
+
+  .frontline-card-role span {
+    font-size: 0.44rem;
+  }
+
+  .frontline-battle-zone {
+    padding: 5px 6px;
+    gap: 5px;
+  }
+
+  .frontline-mirror-info {
+    padding: 6px;
+    gap: 4px;
+    border-radius: 12px;
+  }
+
+  .frontline-mirror-row strong {
+    font-size: 0.9rem;
+  }
+
+  .frontline-mini-ready-row {
+    gap: 4px;
+    font-size: 0.54rem;
+  }
+
+  .frontline-mini-ready-row span {
+    padding: 4px 5px;
+  }
+
+  .frontline-mini-affinity span {
+    font-size: 0.56rem;
+  }
+
+  .frontline-mini-affinity small {
+    display: none;
+  }
+
+  .frontline-judge-box h3 {
+    font-size: 1.05rem;
+  }
+
+  .frontline-life-after {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+/* ===== ルール画像 ===== */
+
+.ae-online-rule-box {
+  display: block;
+  width: calc(100% + 48px);
+  margin: 0 -24px 20px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.ae-online-rule-box span {
+  display: none;
+}
+
+.ae-online-rule-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}

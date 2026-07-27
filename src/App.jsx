@@ -5,7 +5,7 @@ import { SwasantTroisGame } from './games/swasantTrois/SwasantTroisGame';
 import { ColorDetoxGame } from './games/colorDetox/ColorDetoxGame';
 import { HiddenCardTrialGame } from './games/hiddenCardTrial/HiddenCardTrialGame';
 import { BluffmanPokerGame } from './games/bluffmanPoker/BluffmanPokerGame';
-import { JyojakuMemoryGame } from './games/jyojakuMemory/JyojakuMemoryGame';
+import { JyojakuMemoryGame } from './games/JyojakuMemory/JyojakuMemoryGame';
 import { ProvidenceGame } from './games/providence/ProvidenceGame';
 import { FrontlineSevenGame } from './games/frontlineSeven/FrontlineSevenGame';
 import { OpenLegionGame } from './games/openLegion/OpenLegionGame';

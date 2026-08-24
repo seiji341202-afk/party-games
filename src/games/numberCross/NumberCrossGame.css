@@ -1,0 +1,1045 @@
+.number-cross-game {
+  width: 100%;
+}
+
+/* ==========================
+   モード選択
+========================== */
+
+.number-cross-mode-card {
+  display: grid;
+  gap: 18px;
+}
+
+.number-cross-mode-card h2 {
+  margin: 0;
+}
+
+.number-cross-mode-card > p {
+  margin: 0;
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+.number-cross-name-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.number-cross-name-grid label {
+  display: grid;
+  gap: 7px;
+}
+
+.number-cross-name-grid label > span {
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.number-cross-name-grid input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 13px;
+  outline: none;
+  background: rgba(15, 23, 42, 0.88);
+  color: #f8fafc;
+  font-size: 0.95rem;
+}
+
+.number-cross-name-grid input:focus {
+  border-color: rgba(96, 165, 250, 0.85);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.12);
+}
+
+.number-cross-mode-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* ==========================
+   ゲーム本体
+========================== */
+
+.number-cross-play-card {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  overflow: hidden;
+}
+
+/* ==========================
+   上部情報
+========================== */
+
+.number-cross-top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.number-cross-top > div {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.08),
+      rgba(255, 255, 255, 0.025)
+    );
+  text-align: center;
+}
+
+.number-cross-top span {
+  color: #94a3b8;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.number-cross-top strong {
+  color: #f8fafc;
+  font-size: 1rem;
+}
+
+.number-cross-top strong.red {
+  color: #fb7185;
+}
+
+.number-cross-top strong.blue {
+  color: #60a5fa;
+}
+
+/* ==========================
+   メッセージ
+========================== */
+
+.number-cross-message {
+  min-height: 22px;
+  margin: 0;
+  color: #facc15;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+/* ==========================
+   特殊マス発動演出
+========================== */
+
+.number-cross-effect-text {
+  position: fixed;
+  z-index: 1000;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+
+  padding: 12px 20px;
+  border: 2px solid rgba(125, 211, 252, 0.85);
+  border-radius: 999px;
+
+  background: rgba(2, 6, 23, 0.92);
+  color: #e0f2fe;
+
+  font-size: clamp(1rem, 5vw, 1.45rem);
+  font-weight: 1000;
+  white-space: nowrap;
+
+  box-shadow:
+    0 0 10px rgba(56, 189, 248, 0.7),
+    0 0 28px rgba(56, 189, 248, 0.45),
+    inset 0 0 15px rgba(56, 189, 248, 0.12);
+
+  animation: numberCrossEffectPop 0.9s ease both;
+}
+
+@keyframes numberCrossEffectPop {
+  0% {
+    opacity: 0;
+    transform:
+      translate(-50%, -50%)
+      scale(0.55);
+  }
+
+  20% {
+    opacity: 1;
+    transform:
+      translate(-50%, -50%)
+      scale(1.12);
+  }
+
+  70% {
+    opacity: 1;
+    transform:
+      translate(-50%, -50%)
+      scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(-50%, -50%)
+      scale(1.08);
+  }
+}
+
+/* ==========================
+   勝利表示
+========================== */
+
+.number-cross-winner-box {
+  display: grid;
+  gap: 5px;
+  padding: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  text-align: center;
+  animation: numberCrossWinnerAppear 0.45s ease both;
+}
+
+.number-cross-winner-box.red {
+  border-color: rgba(244, 63, 94, 0.72);
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(244, 63, 94, 0.22),
+      rgba(127, 29, 29, 0.12)
+    );
+  box-shadow: 0 0 26px rgba(244, 63, 94, 0.2);
+}
+
+.number-cross-winner-box.blue {
+  border-color: rgba(59, 130, 246, 0.72);
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(59, 130, 246, 0.22),
+      rgba(30, 58, 138, 0.12)
+    );
+  box-shadow: 0 0 26px rgba(59, 130, 246, 0.2);
+}
+
+.number-cross-winner-box span {
+  color: #facc15;
+  font-size: 1.25rem;
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+}
+
+.number-cross-winner-box strong {
+  color: #f8fafc;
+  font-size: 1.15rem;
+}
+
+.number-cross-winner-box p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.8rem;
+}
+
+@keyframes numberCrossWinnerAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================
+   盤面＋目標値
+========================== */
+
+.number-cross-target-board {
+  width: min(100%, 500px);
+  margin: 0 auto;
+}
+
+.number-cross-column-targets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+
+  padding-right: 42px;
+  margin-bottom: 5px;
+}
+
+.number-cross-column-targets > div,
+.number-cross-row-targets > div {
+  display: grid;
+  place-items: center;
+}
+
+.number-cross-column-targets span,
+.number-cross-row-targets span {
+  display: grid;
+  place-items: center;
+
+  min-width: 29px;
+  min-height: 29px;
+
+  border: 1px solid rgba(34, 211, 238, 0.32);
+  border-radius: 8px;
+
+  background: rgba(8, 47, 73, 0.52);
+  color: #67e8f9;
+
+  font-size: 0.75rem;
+  font-weight: 1000;
+
+  box-shadow:
+    inset 0 0 10px rgba(34, 211, 238, 0.08),
+    0 0 8px rgba(34, 211, 238, 0.06);
+}
+
+.number-cross-board-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px;
+  gap: 6px;
+}
+
+/* ==========================
+   5×5盤面
+========================== */
+
+.number-cross-board {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+
+  border: 2px solid rgba(34, 211, 238, 0.32);
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      rgba(34, 211, 238, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(34, 211, 238, 0.025) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at center,
+      rgba(8, 145, 178, 0.15),
+      transparent 58%
+    ),
+    linear-gradient(
+      145deg,
+      #0f172a,
+      #020617
+    );
+
+  background-size:
+    14px 14px,
+    14px 14px,
+    auto,
+    auto;
+
+  box-shadow:
+    inset 0 0 30px rgba(34, 211, 238, 0.08),
+    0 10px 28px rgba(0, 0, 0, 0.32);
+}
+
+/* ==========================
+   マス
+========================== */
+
+.number-cross-cell {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 1;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 11px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(30, 41, 59, 0.94),
+      rgba(15, 23, 42, 0.96)
+    );
+
+  color: #f8fafc;
+
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.04),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.24);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.12s ease,
+    border-color 0.12s ease,
+    box-shadow 0.12s ease,
+    background 0.12s ease;
+}
+
+.number-cross-cell:active {
+  transform: scale(0.94);
+}
+
+/* ==========================
+   特殊マス
+========================== */
+
+/* 固定 */
+
+.number-cross-cell.special-fixed {
+  border-color: rgba(250, 204, 21, 0.75);
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(250, 204, 21, 0.18),
+      transparent 70%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(113, 63, 18, 0.72),
+      rgba(66, 32, 6, 0.88)
+    );
+
+  box-shadow:
+    inset 0 0 14px rgba(250, 204, 21, 0.15),
+    0 0 10px rgba(250, 204, 21, 0.08);
+}
+
+/* 増幅 */
+
+.number-cross-cell.special-amplify {
+  border-color: rgba(192, 132, 252, 0.72);
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(168, 85, 247, 0.22),
+      transparent 68%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(76, 29, 149, 0.65),
+      rgba(46, 16, 101, 0.82)
+    );
+
+  box-shadow:
+    inset 0 0 14px rgba(192, 132, 252, 0.14),
+    0 0 10px rgba(168, 85, 247, 0.08);
+}
+
+/* 横＋縦－ */
+
+.number-cross-cell.special-cross {
+  border-color: rgba(45, 212, 191, 0.72);
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(45, 212, 191, 0.2),
+      transparent 68%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(17, 94, 89, 0.66),
+      rgba(19, 78, 74, 0.82)
+    );
+
+  box-shadow:
+    inset 0 0 14px rgba(45, 212, 191, 0.13),
+    0 0 10px rgba(45, 212, 191, 0.07);
+}
+
+.number-cross-special-label {
+  position: absolute;
+  top: 3px;
+  left: 5px;
+
+  z-index: 1;
+
+  color: rgba(255, 255, 255, 0.55);
+  font-size: clamp(0.5rem, 2vw, 0.65rem);
+  font-weight: 1000;
+}
+
+/* ==========================
+   チップ
+========================== */
+
+.number-cross-chip {
+  position: relative;
+  z-index: 3;
+
+  display: grid;
+  place-items: center;
+
+  width: 72%;
+  aspect-ratio: 1;
+
+  border: 3px solid rgba(255, 255, 255, 0.36);
+  border-radius: 50%;
+
+  color: #fff;
+
+  font-size: clamp(1.05rem, 5vw, 1.65rem);
+  font-weight: 1000;
+  line-height: 1;
+
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.38);
+
+  box-shadow:
+    inset 0 4px 6px rgba(255, 255, 255, 0.18),
+    inset 0 -6px 9px rgba(0, 0, 0, 0.25),
+    0 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+.number-cross-chip.red {
+  background:
+    radial-gradient(
+      circle at 35% 28%,
+      #fb7185,
+      #e11d48 58%,
+      #881337
+    );
+
+  border-color: #fda4af;
+
+  box-shadow:
+    inset 0 4px 6px rgba(255, 255, 255, 0.2),
+    inset 0 -6px 9px rgba(76, 5, 25, 0.35),
+    0 0 12px rgba(244, 63, 94, 0.28);
+}
+
+.number-cross-chip.blue {
+  background:
+    radial-gradient(
+      circle at 35% 28%,
+      #60a5fa,
+      #2563eb 58%,
+      #1e3a8a
+    );
+
+  border-color: #93c5fd;
+
+  box-shadow:
+    inset 0 4px 6px rgba(255, 255, 255, 0.2),
+    inset 0 -6px 9px rgba(23, 37, 84, 0.35),
+    0 0 12px rgba(59, 130, 246, 0.28);
+}
+
+.number-cross-chip.compact {
+  width: 36px;
+  font-size: 1rem;
+}
+
+/* ==========================
+   重ね枚数
+========================== */
+
+.number-cross-stack-count {
+  position: absolute;
+  z-index: 5;
+  right: 2px;
+  bottom: 2px;
+
+  display: grid;
+  place-items: center;
+
+  min-width: 19px;
+  height: 19px;
+
+  padding: 0 3px;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+
+  background: rgba(2, 6, 23, 0.9);
+  color: #f8fafc;
+
+  font-size: 0.58rem;
+  font-weight: 900;
+}
+
+/* ==========================
+   選択中
+========================== */
+
+.number-cross-cell.selected-source {
+  border-color: #facc15;
+
+  box-shadow:
+    0 0 0 3px rgba(250, 204, 21, 0.2),
+    0 0 20px rgba(250, 204, 21, 0.3),
+    inset 0 0 15px rgba(250, 204, 21, 0.08);
+
+  transform: scale(0.95);
+}
+
+/* ==========================
+   数字変化
+========================== */
+
+.number-cross-cell.number-changed .number-cross-chip {
+  animation: numberCrossNumberChange 0.65s ease;
+}
+
+@keyframes numberCrossNumberChange {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+
+  25% {
+    transform: scale(1.24);
+    filter:
+      brightness(1.9)
+      drop-shadow(
+        0 0 10px #67e8f9
+      );
+  }
+
+  55% {
+    transform: scale(0.9);
+  }
+
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+/* ==========================
+   勝利ライン
+========================== */
+
+.number-cross-cell.winning-cell {
+  z-index: 5;
+
+  border-color: #fef08a;
+
+  animation:
+    numberCrossWinningCell
+    0.75s ease infinite alternate;
+}
+
+@keyframes numberCrossWinningCell {
+  from {
+    box-shadow:
+      0 0 8px rgba(250, 204, 21, 0.5),
+      inset 0 0 8px rgba(250, 204, 21, 0.08);
+  }
+
+  to {
+    box-shadow:
+      0 0 22px rgba(250, 204, 21, 0.95),
+      inset 0 0 18px rgba(250, 204, 21, 0.2);
+  }
+}
+
+/* ==========================
+   横ライン目標
+========================== */
+
+.number-cross-row-targets {
+  display: grid;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+
+/* ==========================
+   斜め目標
+========================== */
+
+.number-cross-diagonal-targets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+
+  width: min(100%, 500px);
+  margin: 0 auto;
+}
+
+.number-cross-diagonal-targets > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  padding: 7px 10px;
+
+  border: 1px solid rgba(34, 211, 238, 0.18);
+  border-radius: 11px;
+
+  background: rgba(8, 47, 73, 0.28);
+}
+
+.number-cross-diagonal-targets span {
+  color: #94a3b8;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.number-cross-diagonal-targets strong {
+  color: #67e8f9;
+  font-size: 0.88rem;
+}
+
+/* ==========================
+   全ライン状況
+========================== */
+
+.number-cross-line-status {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.number-cross-line-status > div {
+  display: grid;
+  gap: 2px;
+
+  padding: 6px 4px;
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 9px;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  text-align: center;
+}
+
+.number-cross-line-status span {
+  color: #94a3b8;
+  font-size: 0.55rem;
+}
+
+.number-cross-line-status strong {
+  color: #e2e8f0;
+  font-size: 0.68rem;
+}
+
+.number-cross-line-status > div.powered {
+  border-color: rgba(250, 204, 21, 0.7);
+  background: rgba(250, 204, 21, 0.12);
+
+  box-shadow:
+    0 0 12px rgba(250, 204, 21, 0.12);
+}
+
+.number-cross-line-status > div.powered strong {
+  color: #fde047;
+}
+
+/* ==========================
+   手札
+========================== */
+
+.number-cross-hand {
+  display: grid;
+  gap: 10px;
+
+  padding: 11px;
+
+  border: 2px solid rgba(255, 255, 255, 0.09);
+  border-radius: 17px;
+
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.number-cross-hand.red {
+  border-color: rgba(244, 63, 94, 0.24);
+}
+
+.number-cross-hand.blue {
+  border-color: rgba(59, 130, 246, 0.24);
+}
+
+.number-cross-hand-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.number-cross-hand-header strong {
+  color: #f8fafc;
+  font-size: 0.85rem;
+}
+
+.number-cross-hand-header span {
+  color: #94a3b8;
+  font-size: 0.64rem;
+  text-align: right;
+}
+
+.number-cross-hand-grid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.number-cross-hand-chip {
+  position: relative;
+
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+
+  min-width: 0;
+  padding: 5px 2px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.12s ease,
+    border-color 0.12s ease,
+    background 0.12s ease;
+}
+
+.number-cross-hand-chip:active {
+  transform: scale(0.92);
+}
+
+.number-cross-hand-chip.selected {
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.12);
+
+  box-shadow:
+    0 0 12px rgba(250, 204, 21, 0.15);
+}
+
+.number-cross-hand-chip small {
+  color: #cbd5e1;
+  font-size: 0.62rem;
+  font-weight: 900;
+}
+
+.number-cross-hand-chip:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* ==========================
+   小さい画面
+========================== */
+
+@media (max-width: 620px) {
+  .number-cross-play-card {
+    gap: 9px;
+  }
+
+  .number-cross-board {
+    gap: 4px;
+    padding: 6px;
+    border-radius: 15px;
+  }
+
+  .number-cross-board-row {
+    grid-template-columns:
+      minmax(0, 1fr)
+      31px;
+    gap: 4px;
+  }
+
+  .number-cross-column-targets {
+    gap: 4px;
+    padding-right: 35px;
+  }
+
+  .number-cross-row-targets {
+    gap: 4px;
+  }
+
+  .number-cross-column-targets span,
+  .number-cross-row-targets span {
+    min-width: 25px;
+    min-height: 25px;
+    font-size: 0.66rem;
+  }
+
+  .number-cross-cell {
+    border-radius: 9px;
+  }
+
+  .number-cross-hand {
+    padding: 8px;
+  }
+
+  .number-cross-hand-grid {
+    gap: 3px;
+  }
+
+  .number-cross-hand-chip {
+    padding: 4px 1px;
+    border-radius: 8px;
+  }
+
+  .number-cross-chip.compact {
+    width: 30px;
+    border-width: 2px;
+    font-size: 0.82rem;
+  }
+
+  .number-cross-line-status {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+}
+
+/* ==========================
+   かなり狭いスマホ
+========================== */
+
+@media (max-width: 420px) {
+  .number-cross-name-grid,
+  .number-cross-mode-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .number-cross-top > div {
+    padding: 8px;
+  }
+
+  .number-cross-board {
+    gap: 3px;
+    padding: 5px;
+  }
+
+  .number-cross-board-row {
+    grid-template-columns:
+      minmax(0, 1fr)
+      28px;
+  }
+
+  .number-cross-column-targets {
+    padding-right: 31px;
+    gap: 3px;
+  }
+
+  .number-cross-row-targets {
+    gap: 3px;
+  }
+
+  .number-cross-column-targets span,
+  .number-cross-row-targets span {
+    min-width: 22px;
+    min-height: 22px;
+    border-radius: 6px;
+    font-size: 0.6rem;
+  }
+
+  .number-cross-chip {
+    width: 76%;
+    border-width: 2px;
+    font-size: clamp(
+      0.9rem,
+      5vw,
+      1.25rem
+    );
+  }
+
+  .number-cross-special-label {
+    top: 2px;
+    left: 3px;
+    font-size: 0.48rem;
+  }
+
+  .number-cross-stack-count {
+    right: 1px;
+    bottom: 1px;
+    min-width: 16px;
+    height: 16px;
+    font-size: 0.5rem;
+  }
+
+  .number-cross-hand-header {
+    display: grid;
+    gap: 2px;
+  }
+
+  .number-cross-hand-header span {
+    text-align: left;
+  }
+
+  .number-cross-hand-grid {
+    grid-template-columns:
+      repeat(9, minmax(0, 1fr));
+  }
+
+  .number-cross-chip.compact {
+    width: 26px;
+    font-size: 0.72rem;
+  }
+
+  .number-cross-hand-chip small {
+    font-size: 0.52rem;
+  }
+
+  .number-cross-line-status {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================
+   高さが低い端末
+========================== */
+
+@media (max-height: 760px) {
+  .number-cross-play-card {
+    gap: 7px;
+  }
+
+  .number-cross-message {
+    min-height: 18px;
+    font-size: 0.75rem;
+  }
+
+  .number-cross-top > div {
+    padding: 7px 9px;
+  }
+
+  .number-cross-diagonal-targets > div {
+    padding: 5px 8px;
+  }
+
+  .number-cross-hand {
+    gap: 6px;
+    padding: 7px;
+  }
+
+  .number-cross-line-status > div {
+    padding: 4px 3px;
+  }
+}

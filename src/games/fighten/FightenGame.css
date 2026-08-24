@@ -1,0 +1,1437 @@
+.fighten-game {
+  width: 100%;
+}
+
+.fighten-card {
+  display: grid;
+  gap: 16px;
+}
+
+.fighten-card h2,
+.fighten-card p {
+  margin: 0;
+}
+
+/* ==========================
+   共通メッセージ
+========================== */
+
+.fighten-message {
+  color: #cbd5e1;
+  text-align: center;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+/* ==========================
+   ラウンド選択
+========================== */
+
+.fighten-round-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fighten-round-grid button {
+  min-height: 52px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.08),
+      rgba(255,255,255,0.03)
+    );
+  color: #f8fafc;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition:
+    transform 0.14s,
+    border-color 0.14s,
+    background 0.14s;
+}
+
+.fighten-round-grid button:active {
+  transform: scale(0.96);
+}
+
+.fighten-round-grid button.active {
+  border-color: #facc15;
+  background:
+    linear-gradient(
+      135deg,
+      #facc15,
+      #f97316
+    );
+  color: #111827;
+  box-shadow:
+    0 0 0 3px rgba(250,204,21,0.14),
+    0 8px 20px rgba(249,115,22,0.18);
+}
+
+/* ==========================
+   ラウンド情報
+========================== */
+
+.fighten-round-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.fighten-round-status span {
+  color: #facc15;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.fighten-round-status strong {
+  color: #f8fafc;
+  font-size: 0.88rem;
+}
+
+/* ==========================
+   お題
+========================== */
+
+.fighten-topic-box {
+  display: grid;
+  gap: 7px;
+  padding: 18px;
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(59,130,246,0.15),
+      transparent 48%
+    ),
+    rgba(255,255,255,0.055);
+  border: 1px solid rgba(96,165,250,0.2);
+}
+
+.fighten-topic-box.small {
+  padding: 12px 14px;
+}
+
+.fighten-topic-box span {
+  color: #93c5fd;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+}
+
+.fighten-topic-box strong {
+  color: #f8fafc;
+  font-size: clamp(1rem, 4.8vw, 1.3rem);
+  line-height: 1.5;
+}
+
+/* ==========================
+   出典
+========================== */
+
+.fighten-source-box {
+  display: grid;
+  gap: 5px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.fighten-source-box span {
+  color: #94a3b8;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.fighten-source-box p {
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* ==========================
+   10位警告
+========================== */
+
+.fighten-tenth-warning {
+  display: grid;
+  gap: 5px;
+  padding: 18px;
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(250,204,21,0.22),
+      rgba(249,115,22,0.08)
+    );
+  border: 2px solid rgba(250,204,21,0.4);
+  text-align: center;
+}
+
+.fighten-tenth-warning span {
+  color: #fde68a;
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.fighten-tenth-warning strong {
+  color: #facc15;
+  font-size: clamp(2rem, 10vw, 3.4rem);
+  line-height: 1;
+  font-weight: 1000;
+}
+
+/* ==========================
+   ターンヘッダー
+========================== */
+
+.fighten-answer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.fighten-answer-header > div:first-child {
+  display: grid;
+  gap: 4px;
+}
+
+.fighten-answer-header span {
+  color: #94a3b8;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.fighten-answer-header strong {
+  color: #f8fafc;
+  font-size: 1.08rem;
+}
+
+.fighten-answer-progress {
+  min-width: 64px;
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: rgba(59,130,246,0.14);
+  border: 1px solid rgba(96,165,250,0.3);
+  color: #bfdbfe;
+  font-size: 0.9rem;
+  font-weight: 1000;
+}
+
+/* ==========================
+   セクションタイトル
+========================== */
+
+.fighten-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.fighten-section-title strong {
+  color: #f8fafc;
+  font-size: 0.86rem;
+}
+
+.fighten-section-title span {
+  color: #94a3b8;
+  font-size: 0.67rem;
+  font-weight: 800;
+}
+
+/* ==========================
+   現在のランキング
+========================== */
+
+.fighten-live-ranking {
+  display: grid;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 18px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(15,23,42,0.7),
+      rgba(15,23,42,0.35)
+    );
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+/* 1〜9位を3×3に配置 */
+
+.fighten-live-ranking-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.fighten-live-ranking-row {
+  min-width: 0;
+  min-height: 58px;
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+
+  gap: 4px;
+  padding: 7px 5px;
+
+  border-radius: 11px;
+
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(255,255,255,0.06);
+
+  text-align: center;
+
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.fighten-live-ranking-row > span {
+  color: #94a3b8;
+  font-size: 0.64rem;
+  font-weight: 1000;
+}
+
+.fighten-live-ranking-row > strong {
+  width: 100%;
+  min-width: 0;
+
+  overflow: hidden;
+
+  color: #64748b;
+  font-size: 0.7rem;
+  font-weight: 900;
+  line-height: 1.3;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 現在ランキングでは点数を表示しない */
+
+.fighten-live-ranking-row > em {
+  display: none;
+}
+
+/* ==========================
+   開いた順位
+========================== */
+
+.fighten-live-ranking-row.opened {
+  border-color: rgba(34,197,94,0.38);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(34,197,94,0.15),
+      rgba(21,128,61,0.06)
+    );
+}
+
+.fighten-live-ranking-row.opened > span {
+  color: #86efac;
+}
+
+.fighten-live-ranking-row.opened > strong {
+  color: #f8fafc;
+}
+
+/* ==========================
+   今開いた順位
+========================== */
+
+.fighten-live-ranking-row.just-opened {
+  position: relative;
+  z-index: 2;
+
+  border-color: #facc15;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(250,204,21,0.25),
+      rgba(249,115,22,0.14)
+    );
+
+  box-shadow:
+    0 0 0 2px rgba(250,204,21,0.12),
+    0 0 20px rgba(250,204,21,0.22);
+
+  animation: fightenRankOpen 0.55s ease both;
+}
+
+.fighten-live-ranking-row.just-opened > span {
+  color: #facc15;
+}
+
+.fighten-live-ranking-row.just-opened > strong {
+  color: #fff7ad;
+}
+
+@keyframes fightenRankOpen {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ==========================
+   第10位
+========================== */
+
+/*
+  10位だけ3列全部を使う。
+  そのため1〜9位の3×3の下に
+  横長で表示される。
+*/
+
+.fighten-live-ranking-row.tenth {
+  grid-column: 1 / -1;
+
+  width: 100%;
+  min-height: 62px;
+
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  grid-template-rows: 1fr;
+
+  align-items: center;
+  justify-items: stretch;
+
+  gap: 8px;
+
+  margin-top: 3px;
+  padding: 9px 12px;
+
+  border: 2px solid rgba(250,204,21,0.3);
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(250,204,21,0.08),
+      rgba(249,115,22,0.04)
+    );
+
+  text-align: left;
+}
+
+.fighten-live-ranking-row.tenth > span {
+  color: #facc15;
+  font-size: 0.76rem;
+  text-align: center;
+}
+
+.fighten-live-ranking-row.tenth > strong {
+  color: #94a3b8;
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.fighten-live-ranking-row.tenth.opened {
+  border-color: rgba(250,204,21,0.7);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(250,204,21,0.22),
+      rgba(249,115,22,0.1)
+    );
+
+  box-shadow:
+    0 0 18px rgba(250,204,21,0.15);
+}
+
+.fighten-live-ranking-row.tenth.opened > span {
+  color: #facc15;
+}
+
+.fighten-live-ranking-row.tenth.opened > strong {
+  color: #fff7ad;
+}
+
+.fighten-live-ranking-row.tenth.just-opened {
+  border-color: #facc15;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(250,204,21,0.3),
+      rgba(249,115,22,0.14)
+    );
+
+  box-shadow:
+    0 0 0 2px rgba(250,204,21,0.14),
+    0 0 24px rgba(250,204,21,0.28);
+}
+
+/* ==========================
+   26択
+========================== */
+
+.fighten-choice-section {
+  display: grid;
+  gap: 10px;
+  min-height: 0;
+}
+
+/*
+  選択肢エリアだけスクロール
+*/
+
+.fighten-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+
+  max-height: 260px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior: contain;
+
+  padding: 3px 5px 3px 1px;
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    rgba(148,163,184,0.45)
+    rgba(255,255,255,0.04);
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.fighten-choice-grid::-webkit-scrollbar {
+  width: 5px;
+}
+
+.fighten-choice-grid::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.03);
+  border-radius: 999px;
+}
+
+.fighten-choice-grid::-webkit-scrollbar-thumb {
+  background: rgba(148,163,184,0.4);
+  border-radius: 999px;
+}
+
+.fighten-choice-grid button {
+  min-width: 0;
+  min-height: 48px;
+
+  padding: 9px 10px;
+
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 13px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.07),
+      rgba(255,255,255,0.025)
+    );
+
+  color: #f8fafc;
+
+  font-size: 0.76rem;
+  font-weight: 900;
+  line-height: 1.35;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.12s,
+    background 0.12s,
+    border-color 0.12s,
+    opacity 0.12s,
+    box-shadow 0.12s;
+}
+
+.fighten-choice-grid button:hover:not(:disabled) {
+  background: rgba(255,255,255,0.09);
+}
+
+.fighten-choice-grid button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.fighten-choice-grid button.selected {
+  border-color: #facc15;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(250,204,21,0.22),
+      rgba(249,115,22,0.14)
+    );
+
+  color: #fff7ad;
+
+  box-shadow:
+    0 0 0 3px rgba(250,204,21,0.12),
+    0 8px 20px rgba(249,115,22,0.15);
+
+  transform: scale(0.97);
+}
+
+/* ==========================
+   すでに選ばれた選択肢
+========================== */
+
+.fighten-choice-grid button.used {
+  opacity: 0.22;
+
+  background: rgba(255,255,255,0.02);
+
+  border-color: rgba(255,255,255,0.04);
+
+  color: #64748b;
+
+  text-decoration: line-through;
+
+  cursor: default;
+}
+
+/* ==========================
+   選択中
+========================== */
+
+.fighten-selected-choice {
+  display: grid;
+  gap: 7px;
+
+  padding: 15px;
+
+  border: 2px solid rgba(250,204,21,0.45);
+  border-radius: 18px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(250,204,21,0.16),
+      transparent 70%
+    ),
+    rgba(255,255,255,0.04);
+
+  text-align: center;
+}
+
+.fighten-selected-choice span {
+  color: #fde68a;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.fighten-selected-choice strong {
+  color: #facc15;
+
+  font-size: clamp(1.2rem, 6vw, 1.7rem);
+  line-height: 1.35;
+
+  word-break: break-word;
+}
+
+/* ==========================
+   1ターンの結果
+========================== */
+
+.fighten-turn-result-card {
+  text-align: center;
+  overflow: hidden;
+}
+
+.fighten-result-player {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.fighten-result-choice {
+  padding: 18px 12px;
+
+  border-radius: 20px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(59,130,246,0.2),
+      rgba(30,58,138,0.07)
+    );
+
+  border: 2px solid rgba(96,165,250,0.35);
+
+  color: #f8fafc;
+
+  font-size: clamp(1.5rem, 8vw, 2.6rem);
+  font-weight: 1000;
+  line-height: 1.25;
+
+  word-break: break-word;
+
+  animation: fightenChoicePop 0.35s ease both;
+}
+
+@keyframes fightenChoicePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ==========================
+   的中
+========================== */
+
+.fighten-turn-result-card.hit .fighten-result-choice {
+  border-color: rgba(34,197,94,0.55);
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(34,197,94,0.22),
+      rgba(21,128,61,0.07)
+    );
+}
+
+.fighten-result-rank {
+  color: #4ade80;
+
+  font-size: clamp(1.6rem, 8vw, 2.7rem);
+  font-weight: 1000;
+
+  animation: fightenHitPop 0.5s ease both;
+}
+
+.fighten-result-score {
+  color: #facc15;
+
+  font-size: clamp(2.3rem, 12vw, 4rem);
+  font-weight: 1000;
+  line-height: 1;
+
+  text-shadow:
+    0 0 15px rgba(250,204,21,0.3);
+
+  animation: fightenHitPop 0.55s ease both;
+}
+
+@keyframes fightenHitPop {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.7);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(0) scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ==========================
+   ランキング外
+========================== */
+
+.fighten-turn-result-card.miss .fighten-result-choice {
+  border-color: rgba(239,68,68,0.38);
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(239,68,68,0.15),
+      rgba(127,29,29,0.05)
+    );
+}
+
+.fighten-result-miss {
+  padding: 10px;
+
+  color: #f87171;
+
+  font-size: clamp(1.4rem, 7vw, 2.2rem);
+  font-weight: 1000;
+
+  animation: fightenMissShake 0.4s ease;
+}
+
+@keyframes fightenMissShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-8px);
+  }
+
+  50% {
+    transform: translateX(7px);
+  }
+
+  75% {
+    transform: translateX(-4px);
+  }
+}
+
+/* ==========================
+   10位的中
+========================== */
+
+.fighten-turn-result-card.tenth {
+  background:
+    radial-gradient(
+      circle at top,
+      rgba(250,204,21,0.14),
+      transparent 45%
+    );
+}
+
+.fighten-turn-result-card.tenth .fighten-result-choice {
+  border-color: #facc15;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(250,204,21,0.26),
+      rgba(249,115,22,0.1)
+    );
+
+  box-shadow:
+    0 0 22px rgba(250,204,21,0.22);
+}
+
+.fighten-turn-result-card.tenth .fighten-result-rank {
+  color: #facc15;
+}
+
+.fighten-fighten-effect {
+  color: #fff7ad;
+
+  font-size: clamp(2rem, 10vw, 3.8rem);
+  font-weight: 1000;
+  font-style: italic;
+
+  letter-spacing: 0.04em;
+
+  text-shadow:
+    0 3px 0 #c2410c,
+    0 0 10px #facc15,
+    0 0 25px rgba(249,115,22,0.9);
+
+  animation: fightenLogoPop 0.8s ease both;
+}
+
+@keyframes fightenLogoPop {
+  0% {
+    opacity: 0;
+    transform: rotate(-8deg) scale(0.45);
+  }
+
+  45% {
+    opacity: 1;
+    transform: rotate(4deg) scale(1.22);
+  }
+
+  100% {
+    transform: rotate(0) scale(1);
+  }
+}
+
+/* ==========================
+   端末受け渡し
+========================== */
+
+.fighten-handoff-card {
+  text-align: center;
+}
+
+.fighten-handoff-card p {
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+.fighten-handoff-card p strong {
+  margin: 0 4px;
+
+  color: #facc15;
+
+  font-size: 1.1rem;
+}
+
+/* ==========================
+   完成したTOP10
+========================== */
+
+.fighten-completed-ranking {
+  display: grid;
+  gap: 6px;
+}
+
+.fighten-completed-ranking > div {
+  display: grid;
+
+  grid-template-columns:
+    48px
+    minmax(0, 1fr)
+    48px;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 9px 11px;
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(34,197,94,0.1),
+      rgba(21,128,61,0.04)
+    );
+
+  border: 1px solid rgba(34,197,94,0.18);
+}
+
+.fighten-completed-ranking span {
+  color: #86efac;
+
+  font-size: 0.72rem;
+  font-weight: 1000;
+}
+
+.fighten-completed-ranking strong {
+  min-width: 0;
+
+  overflow: hidden;
+
+  color: #f8fafc;
+
+  text-align: left;
+
+  font-size: 0.8rem;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.fighten-completed-ranking em {
+  color: #4ade80;
+
+  text-align: right;
+
+  font-size: 0.68rem;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.fighten-completed-ranking > div.tenth {
+  border-color: rgba(250,204,21,0.45);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(250,204,21,0.17),
+      rgba(249,115,22,0.08)
+    );
+}
+
+.fighten-completed-ranking > div.tenth span,
+.fighten-completed-ranking > div.tenth em {
+  color: #facc15;
+}
+
+.fighten-completed-ranking > div.tenth strong {
+  color: #fff7ad;
+}
+
+/* ==========================
+   ラウンド結果
+========================== */
+
+.fighten-round-result-list {
+  display: grid;
+  gap: 8px;
+}
+
+.fighten-round-result-row {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    72px
+    72px;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 12px 13px;
+
+  border-radius: 14px;
+
+  background: rgba(255,255,255,0.05);
+
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.fighten-round-result-row > span {
+  min-width: 0;
+
+  overflow: hidden;
+
+  color: #f8fafc;
+
+  text-align: left;
+
+  font-size: 0.84rem;
+  font-weight: 900;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.fighten-round-result-row > div {
+  min-width: 0;
+
+  display: grid;
+  gap: 2px;
+
+  text-align: center;
+}
+
+.fighten-round-result-row small {
+  color: #94a3b8;
+
+  font-size: 0.58rem;
+}
+
+.fighten-round-result-row strong {
+  color: #facc15;
+
+  font-size: 0.78rem;
+
+  white-space: nowrap;
+}
+
+/* ==========================
+   最終結果
+========================== */
+
+.fighten-final-card {
+  text-align: center;
+}
+
+.fighten-winner-box {
+  display: grid;
+  gap: 7px;
+
+  padding: 22px 16px;
+
+  border-radius: 22px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(250,204,21,0.2),
+      rgba(249,115,22,0.08)
+    );
+
+  border: 2px solid rgba(250,204,21,0.45);
+
+  box-shadow:
+    0 10px 28px rgba(249,115,22,0.14);
+}
+
+.fighten-winner-box span {
+  color: #fde68a;
+
+  font-size: 0.8rem;
+  font-weight: 900;
+
+  letter-spacing: 0.1em;
+}
+
+.fighten-winner-box strong {
+  color: #facc15;
+
+  font-size: clamp(1.8rem, 8vw, 3rem);
+  line-height: 1.25;
+}
+
+.fighten-final-ranking {
+  display: grid;
+  gap: 8px;
+}
+
+.fighten-final-row {
+  display: grid;
+
+  grid-template-columns:
+    44px
+    minmax(0, 1fr)
+    65px;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 11px 12px;
+
+  border-radius: 14px;
+
+  background: rgba(255,255,255,0.045);
+
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.fighten-final-row > em {
+  color: #94a3b8;
+
+  font-size: 0.74rem;
+  font-style: normal;
+  font-weight: 1000;
+}
+
+.fighten-final-row > span {
+  min-width: 0;
+
+  overflow: hidden;
+
+  color: #f8fafc;
+
+  text-align: left;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.fighten-final-row > strong {
+  color: #facc15;
+
+  font-size: 0.88rem;
+
+  text-align: right;
+}
+
+.fighten-final-row > small {
+  grid-column: 2 / -1;
+
+  color: #94a3b8;
+
+  font-size: 0.63rem;
+
+  text-align: right;
+}
+
+.fighten-final-row.winner {
+  border-color: rgba(250,204,21,0.5);
+
+  background: rgba(250,204,21,0.1);
+}
+
+/* ==========================
+   共通ボタン
+========================== */
+
+.fighten-game .large-btn {
+  width: 100%;
+  min-height: 54px;
+
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.fighten-game .large-btn:disabled {
+  opacity: 0.35;
+
+  cursor: default;
+}
+
+/* ==========================
+   スマホ
+========================== */
+
+@media (max-width: 600px) {
+  .fighten-card {
+    gap: 13px;
+  }
+
+  .fighten-round-grid {
+    gap: 7px;
+  }
+
+  .fighten-round-grid button {
+    min-height: 46px;
+
+    border-radius: 13px;
+
+    font-size: 0.88rem;
+  }
+
+  /* 現在ランキング */
+
+  .fighten-live-ranking {
+    padding: 9px;
+  }
+
+  .fighten-live-ranking-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .fighten-live-ranking-row {
+    min-height: 54px;
+
+    grid-template-columns: none;
+    grid-template-rows: auto minmax(0, 1fr);
+
+    gap: 3px;
+
+    padding: 6px 4px;
+  }
+
+  .fighten-live-ranking-row > span {
+    font-size: 0.59rem;
+  }
+
+  .fighten-live-ranking-row > strong {
+    font-size: 0.64rem;
+  }
+
+  /* 10位 */
+
+  .fighten-live-ranking-row.tenth {
+    grid-column: 1 / -1;
+
+    min-height: 56px;
+
+    grid-template-columns: 62px minmax(0, 1fr);
+    grid-template-rows: 1fr;
+
+    gap: 6px;
+
+    padding: 8px 10px;
+  }
+
+  .fighten-live-ranking-row.tenth > span {
+    font-size: 0.7rem;
+  }
+
+  .fighten-live-ranking-row.tenth > strong {
+    font-size: 0.74rem;
+  }
+
+  /* 選択肢だけスクロール */
+
+  .fighten-choice-grid {
+    max-height: 220px;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 6px;
+  }
+
+  .fighten-choice-grid button {
+    min-height: 44px;
+
+    padding: 7px;
+
+    border-radius: 11px;
+
+    font-size: 0.7rem;
+  }
+
+  .fighten-completed-ranking > div {
+    padding: 8px 9px;
+  }
+}
+
+/* ==========================
+   小さいスマホ
+========================== */
+
+@media (max-width: 430px) {
+  .fighten-answer-header {
+    align-items: flex-start;
+  }
+
+  .fighten-answer-progress {
+    min-width: 52px;
+    min-height: 36px;
+
+    font-size: 0.78rem;
+  }
+
+  .fighten-section-title {
+    align-items: flex-end;
+  }
+
+  /* ランキング */
+
+  .fighten-live-ranking-list {
+    gap: 4px;
+  }
+
+  .fighten-live-ranking-row {
+    min-height: 51px;
+
+    gap: 3px;
+
+    padding: 5px 3px;
+  }
+
+  .fighten-live-ranking-row > span {
+    font-size: 0.56rem;
+  }
+
+  .fighten-live-ranking-row > strong {
+    font-size: 0.6rem;
+  }
+
+  /* 10位 */
+
+  .fighten-live-ranking-row.tenth {
+    min-height: 53px;
+
+    grid-template-columns: 56px minmax(0, 1fr);
+
+    padding: 7px 9px;
+  }
+
+  .fighten-live-ranking-row.tenth > span {
+    font-size: 0.66rem;
+  }
+
+  .fighten-live-ranking-row.tenth > strong {
+    font-size: 0.7rem;
+  }
+
+  /* 選択肢 */
+
+  .fighten-choice-grid {
+    max-height: 210px;
+
+    gap: 5px;
+  }
+
+  .fighten-choice-grid button {
+    min-height: 42px;
+
+    padding: 6px;
+
+    font-size: 0.66rem;
+  }
+
+  .fighten-selected-choice {
+    padding: 13px;
+  }
+
+  .fighten-round-result-row {
+    grid-template-columns:
+      minmax(0, 1fr)
+      62px
+      62px;
+
+    padding: 10px;
+  }
+
+  .fighten-final-row {
+    grid-template-columns:
+      38px
+      minmax(0, 1fr)
+      58px;
+  }
+}
+
+/* ==========================
+   かなり小さい画面
+========================== */
+
+@media (max-width: 360px) {
+  .fighten-live-ranking {
+    padding: 7px;
+  }
+
+  .fighten-live-ranking-list {
+    gap: 4px;
+  }
+
+  .fighten-live-ranking-row {
+    min-height: 47px;
+
+    padding: 4px 2px;
+  }
+
+  .fighten-live-ranking-row > span {
+    font-size: 0.53rem;
+  }
+
+  .fighten-live-ranking-row > strong {
+    font-size: 0.56rem;
+  }
+
+  .fighten-live-ranking-row.tenth {
+    min-height: 50px;
+
+    grid-template-columns: 52px minmax(0, 1fr);
+
+    padding: 6px 8px;
+  }
+
+  .fighten-choice-grid {
+    max-height: 200px;
+  }
+
+  .fighten-choice-grid button {
+    font-size: 0.62rem;
+  }
+
+  .fighten-final-row {
+    padding: 9px;
+  }
+}

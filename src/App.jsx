@@ -8,6 +8,7 @@ import { BluffmanPokerGame } from './games/bluffmanPoker/BluffmanPokerGame';
 import { JyojakuMemoryGame } from './games/jyojakuMemory/JyojakuMemoryGame';
 import { ProvidenceGame } from './games/providence/ProvidenceGame';
 import { FrontlineSevenGame } from './games/frontlineSeven/FrontlineSevenGame';
+import { NumberCrossGame } from './games/numberCross/NumberCrossGame';
 import { OpenLegionGame } from './games/openLegion/OpenLegionGame';
 import { AlterLineGame } from './games/alterLine/AlterLineGame';
 import { SmartWerewolfGame } from './games/smartWerewolf/SmartWerewolfGame';
@@ -23,6 +24,7 @@ import { StoneBridgeGame } from './games/stoneBridge/StoneBridgeGame';
 import { NiceAuctionGame } from './games/niceAuction/NiceAuctionGame';
 import { ShittakaKingGame } from './games/shittakaKing/ShittakaKingGame';
 import { BudgetMeetingGame } from './games/budgetMeeting/BudgetMeetingGame';
+import { FightenGame } from './games/fighten/FightenGame';
 import { Home } from './Home';
 
 const swasantTroisRules = [
@@ -110,9 +112,24 @@ const frontlineSevenRules = [
 ];
 
 const numberCrossRules = [
-  '現在開発中です。',
-  '5×5盤面で遊ぶ、五目並べ風の2人対戦ゲームとして追加予定です。',
-  '数字カードを配置し、縦・横・斜めのライン成立を狙うゲームになる予定です。',
+  '5×5の盤面に数字チップを置き、数字と色の2種類の勝利条件を狙う対戦ゲームです。',
+  '2人対戦のほか、1人でCPUと対戦することもできます。',
+  '各プレイヤーは1〜9の数字チップをそれぞれ2枚ずつ、合計18枚持ってスタートします。',
+  '自分のターンでは「手元のチップを置く」か「盤面上の自分のチップを動かす」のどちらか1回を行います。',
+  'チップは空いているマス、または置くチップより小さい数字の上に重ねて置けます。',
+  '重なったチップは一番上だけが有効となり、下のチップは動かしたりライン判定に使用したりできません。',
+  '盤面中央には「固定」、その上下左右には「増幅」、中央の斜め4マスには「横＋縦－」の特殊マスがあります。',
+  '横＋縦－マスにチップを置くと、同じ横列の一番上の数字が＋1、同じ縦列の一番上の数字が－1されます。',
+  '増幅マスにチップを置くと、同じ横列の一番上の数字が＋2、同じ縦列の一番上の数字が－2されます。',
+  '固定マスに置かれているチップは、特殊マスによる数字変化を受けません。',
+  '数字は1〜9で循環し、9に＋1すると1、1に－1すると9になります。',
+  '盤面上の自分のチップは、一番上に見えているものだけ別のマスへ移動できます。',
+  'チップを特殊マスへ移動した場合も、その特殊マスの効果が発動します。',
+  '縦・横・斜めの5マスすべてが埋まり、一番上の数字の合計がそのラインの目標値と一致すると「通電勝利」です。',
+  '通電勝利ではチップの色は関係なく、相手のチップがラインに含まれていても勝利できます。',
+  '縦・横・斜めの5マスすべての一番上を自分の色にすると「色ライン勝利」です。',
+  '各ラインには18〜32の範囲で目標値が設定されます。',
+  '先に「通電勝利」または「色ライン勝利」を成立させたプレイヤーの勝利です。',
 ];
 
 const openLegionRules = [
@@ -335,6 +352,27 @@ const budgetMeetingRules = [
   '全ラウンド終了時、合計得点が最も高いプレイヤーの勝利です。',
 ];
 
+const fightenRules = [
+  '26個の選択肢から1つずつ選び、ランキングの1位〜10位をすべて見つけるランキング予想ゲームです。',
+  'プレイ人数は2〜8人で、1台の端末を順番に回してプレイします。',
+  'ゲーム開始時に3〜7ラウンド、またはランダムを選択します。',
+  '各ラウンドでは、お題・ランキングの出典元・26個の選択肢が表示されます。',
+  '自分のターンでは、まだ選ばれていない26個の選択肢から1つを選びます。',
+  '選んだものがランキングの1位〜10位に入っていれば、その順位が公開され、その順位に応じた得点を獲得します。',
+  '選んだものがランキングの11位以下だった場合はランキング外となり、得点は入りません。',
+  '一度誰かが選んだ選択肢は、そのラウンド中はもう一度選ぶことができません。',
+  '選択結果が発表されたら、次のプレイヤーに端末を渡してターンを交代します。',
+  '1位は1点、2位は2点、3位は3点、4位は4点、5位は5点、6位は6点、7位は7点、8位は8点、9位は9点です。',
+  '10位を見つけた場合は、このゲーム最高得点となる15点を獲得します。',
+  '見つかった順位はその場でランキング表に公開され、まだ見つかっていない順位は伏せられたままゲームが続きます。',
+  'ランキングの1位〜10位がすべて見つかった時点で、そのラウンドは終了します。',
+  'ラウンド終了後、そのラウンドで獲得した得点と累計得点を確認します。',
+  '全ラウンド終了時に、合計得点が最も高いプレイヤーが勝利です。',
+  '合計得点が同じ場合は、10位を当てた回数が多いプレイヤーを上位とします。',
+  '10位的中数も同じ場合は、TOP10を当てた回数が多いプレイヤーを上位とします。',
+  'それでも同点の場合は同時優勝です。',
+];
+
 const gameRegistry = [
   {
     id: 'online-home',
@@ -429,20 +467,20 @@ const gameRegistry = [
   {
     id: 'number-cross',
     title: 'ナンバークロス',
-    shortDescription: '数字カードを使って5×5盤面でラインを狙う、五目並べ風の2人対戦ゲーム。',
-    players: '2人専用',
-    status: '開発中',
-    component: null,
+    image: '/game-icons/number-cross.png',
+    shortDescription: '数字の合計とチップの色、2つの勝ち筋を狙う5×5の数字対戦ゲーム。',
+    players: '1〜2人',
+    status: 'プレイ可能',
+    component: NumberCrossGame,
     rules: numberCrossRules,
-    isDevelopment: true,
-    ruleImages: [],
+    ruleImages: ['/rules/number-cross-1.png'],
   },
   {
     id: 'open-legion',
     title: 'オープンレギオン',
     image: '/game-icons/open-legion.png',
     shortDescription: '5×5盤面でトランプを召喚・前進させ、相手陣地を占領する2人対戦ゲーム。',
-    players: '2人専用',
+    players: '1〜2人',
     status: 'プレイ可能',
     component: OpenLegionGame,
     rules: openLegionRules,
@@ -602,6 +640,17 @@ const gameRegistry = [
     component: BudgetMeetingGame,
     rules: budgetMeetingRules,
     ruleImages: ['/rules/budget-meeting-1.png'],
+  },
+  {
+    id: 'fighten',
+    title: 'Fighten!!',
+    image: '/game-icons/fighten.png',
+    shortDescription: '26択からランキング1位〜10位を予想！特に10位的中が熱いランキング予想ゲーム。',
+    players: '2〜8人',
+    status: 'プレイ可能',
+    component: FightenGame,
+    rules: fightenRules,
+    ruleImages: ['/rules/fighten-1.png'],
   },
 ];
 

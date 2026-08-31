@@ -356,16 +356,6 @@ export function OnlineLobby({
           別端末で同じURLを開き、この部屋番号を入力してください。
         </p>
 
-        <div className="online-state-box">
-          <span>共有メッセージ</span>
-          <strong>{room?.state?.text || 'まだありません'}</strong>
-          <small>更新回数：{room?.state?.count || 0}</small>
-        </div>
-
-        <button type="button" className="primary-btn" onClick={handleTestUpdate}>
-          共有データを更新
-        </button>
-
         <div className="online-player-list">
           <h3>参加者</h3>
 

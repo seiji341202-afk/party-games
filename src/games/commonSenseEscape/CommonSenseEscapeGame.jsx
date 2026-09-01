@@ -4,6 +4,7 @@ import {
 } from './commonSenseEscapeQuestions';
 import './CommonSenseEscapeGame.css';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 
 const MIN_PLAYERS = 2;
 const MAX_PLAYERS = 8;
@@ -212,6 +213,14 @@ function CommonSenseEscapeGame({
     setCurrentGuess(50);
     setRoundResult(null);
   }
+
+  useGameSession({
+    isSetup: screen === 'setup',
+    isResult: screen === 'final',
+    onEnd: () => setScreen('final'),
+    onReplaySame: startGame,
+    onReplaySettings: resetGame,
+  });
 
   if (screen === 'setup') {
     return (

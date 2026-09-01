@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 import {
   BUDGET_MEETING_DEFAULT_ROUNDS,
   BUDGET_MEETING_TIMER_SECONDS,
@@ -281,6 +282,14 @@ export function BudgetMeetingGame({ players = [] }) {
     setRoundResult(null);
     setIsMissionHidden(true);
   }
+
+  useGameSession({
+    isSetup: screen === 'setup',
+    isResult: screen === 'final',
+    onEnd: () => setScreen('final'),
+    onReplaySame: startGame,
+    onReplaySettings: resetGame,
+  });
 
   if (screen === 'setup') {
     return (

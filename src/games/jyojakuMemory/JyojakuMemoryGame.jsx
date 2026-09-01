@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import './JyojakuMemoryGame.css';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 import { normalizeNames, parseWholeNumber } from '../../utils/normalize';
 import { jyojakuMemoryQuestions } from './jyojakuMemoryQuestions';
 
@@ -318,6 +319,22 @@ export function JyojakuMemoryGame({
       finalWinners: [],
     }));
   }
+
+  function endGameEarly() {
+    setGame((prev) => ({
+      ...prev,
+      finalWinners: getFinalWinners(prev.players),
+      phase: 'finalResult',
+    }));
+  }
+
+  useGameSession({
+    isSetup: game.phase === 'setup',
+    isResult: game.phase === 'finalResult',
+    onEnd: endGameEarly,
+    onReplaySame: restartGame,
+    onReplaySettings: goToSetup,
+  });
 
   function selectCard(index) {
     if (isBoardLocked) return;

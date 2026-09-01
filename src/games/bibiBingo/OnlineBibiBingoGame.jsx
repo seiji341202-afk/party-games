@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { updateRoomState } from '../../firebase/roomApi';
+import { useGameSession } from '../../components/GameSessionContext';
 import {
   BIBI_BINGO_MIN_PLAYERS,
   BIBI_BINGO_MAX_PLAYERS,
@@ -293,6 +294,18 @@ export function OnlineBibiBingoGame({ roomId, room, playerId }) {
       log: [`${nextTurnPlayer.name}さんのターンです。`, ...(game.log || [])].slice(0, 10),
     });
   }
+
+  useGameSession({
+    isSetup: !game,
+    isResult: game?.phase === BIBI_BINGO_PHASES.FINAL,
+    onEnd: () => updateGame({
+      ...game,
+      winner: game.winner || { winners: sortedPlayers.slice(0, 1) },
+      phase: BIBI_BINGO_PHASES.FINAL,
+    }),
+    onReplaySame: handleStartGame,
+    onReplaySettings: handleResetGame,
+  });
 
   if (!game) {
     return (

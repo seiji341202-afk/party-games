@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 import { normalizeNames } from '../../utils/normalize';
 import {
   MATCHING_PAIRTRIS_ROUND_COUNT,
@@ -198,6 +199,14 @@ export function MatchingPairtrisGame({
     setCurrentAnswer('');
     setRoundResult(null);
   }
+
+  useGameSession({
+    isSetup: screen === 'setup',
+    isResult: screen === 'final',
+    onEnd: () => setScreen('final'),
+    onReplaySame: startGame,
+    onReplaySettings: resetGame,
+  });
 
   if (screen === 'setup') {
     return (

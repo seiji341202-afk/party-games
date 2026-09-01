@@ -6,6 +6,7 @@ import {
   parseWholeNumber,
 } from '../../utils/normalize';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 
 const suits = ['♠', '♥', '♦', '♣'];
 const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
@@ -616,6 +617,22 @@ export function ProvidenceGame({ players: appPlayers = [], playerCount }) {
       phase: 'setup',
     }));
   };
+
+  const endGameEarly = () => {
+    setGame((prev) => ({
+      ...prev,
+      finalWinners: getFinalWinners(prev.players),
+      phase: 'finalResult',
+    }));
+  };
+
+  useGameSession({
+    isSetup: game.phase === 'setup',
+    isResult: game.phase === 'finalResult',
+    onEnd: endGameEarly,
+    onReplaySame: startGame,
+    onReplaySettings: goToSetup,
+  });
 
   const revealHand = () => {
     setGame((prev) => ({

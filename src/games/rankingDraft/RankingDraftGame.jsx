@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import './RankingDraftGame.css';
 import { rankingDraftTopics } from './rankingDraftTopics';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 
 const TOTAL_ROUNDS = 4;
 
@@ -335,6 +336,14 @@ export function RankingDraftGame({
 
     startRound(round + 1, playerNames, scores);
   }
+
+  useGameSession({
+    isSetup: screen === 'setup',
+    isResult: screen === 'final',
+    onEnd: () => setScreen('final'),
+    onReplaySame: startGame,
+    onReplaySettings: () => setScreen('setup'),
+  });
 
   return (
     <div className="ranking-draft-game">

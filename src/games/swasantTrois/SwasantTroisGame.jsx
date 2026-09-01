@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import './SwasantTroisGame.css';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 import {
   normalizeNames,
   parseWholeNumber,
@@ -423,6 +424,28 @@ export function SwasantTroisGame({ players: appPlayers = [], playerCount }) {
       ),
     );
   };
+
+  const endGameEarly = () => {
+    setGame((prev) => ({
+      ...prev,
+      ranking: prev.players.map((player, index) => ({
+        rank: index + 1,
+        names: [player.name],
+        type: player.isOut ? 'loser' : player.isPassed ? 'passed' : 'normal',
+        label: `${index + 1}位`,
+      })),
+      resultMessage: 'ゲームを途中終了しました。現在の手番順で結果を表示します。',
+      phase: 'result',
+    }));
+  };
+
+  useGameSession({
+    isSetup: game.phase === 'setup',
+    isResult: game.phase === 'result',
+    onEnd: endGameEarly,
+    onReplaySame: restartGame,
+    onReplaySettings: goToSetup,
+  });
 
   const drawOne = () => {
     if (isDrawing) return;

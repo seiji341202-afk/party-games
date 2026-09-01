@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { updateRoomState } from '../../firebase/roomApi';
+import { useGameSession } from '../../components/GameSessionContext';
 import {
   getRandomSmartWerewolfQuestion,
   smartWerewolfQuestionSetsWithMix,
@@ -580,6 +581,30 @@ export function OnlineSmartWerewolfGame({ room, roomId, playerId }) {
   }
 
   if (!myPlayer) return null;
+
+  const endGameEarly = () => updateRoomState(roomId, {
+    smartWerewolf: {
+      ...gameData,
+      result: gameData.result || {
+        minorityIds,
+        selectedIds: Object.values(votesByPlayer).flat(),
+        isMajorityWin: false,
+      },
+      phase: 'result',
+    },
+  });
+
+  const returnToSettings = () => updateRoomState(roomId, {
+    smartWerewolf: { ...gameData, phase: 'waiting' },
+  });
+
+  useGameSession({
+    isSetup: phase === 'waiting',
+    isResult: phase === 'result',
+    onEnd: endGameEarly,
+    onReplaySame: startGame,
+    onReplaySettings: returnToSettings,
+  });
 
   if (phase === 'waiting') {
     return (

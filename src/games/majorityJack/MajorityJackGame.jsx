@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import './MajorityJackGame.css';
 import { majorityJackTopics } from './majorityJackTopics';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 
 const TALK_TIME = 90;
 const TOTAL_ROUNDS = 5;
@@ -225,6 +226,14 @@ export function MajorityJackGame({
 
     startRound(round + 1, playerNames, scores);
   }
+
+  useGameSession({
+    isSetup: screen === 'setup',
+    isResult: screen === 'final',
+    onEnd: () => setScreen('final'),
+    onReplaySame: startGame,
+    onReplaySettings: () => setScreen('setup'),
+  });
 
   return (
     <div className="majority-jack-game">

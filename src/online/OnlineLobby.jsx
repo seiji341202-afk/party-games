@@ -25,6 +25,7 @@ import { OnlineShittakaKingGame } from '../games/shittakaKing/OnlineShittakaKing
 import { OnlineSugorokuParaleloGame } from '../games/sugorokuParalelo/OnlineSugorokuParaleloGame';
 import { OnlineBudgetMeetingGame } from '../games/budgetMeeting/OnlineBudgetMeetingGame';
 import { OnlineBibiBingoGame } from '../games/bibiBingo/OnlineBibiBingoGame';
+import { GameSessionBoundary } from '../components/GameSessionContext';
 import './OnlineLobby.css';
 
 function createRoomId() {
@@ -396,11 +397,13 @@ export function OnlineLobby({
             ) : null}
           </section>
 
-          <OnlineGameComponent
-            roomId={roomId}
-            room={room}
-            playerId={playerId}
-          />
+          <GameSessionBoundary isController={isHost}>
+            <OnlineGameComponent
+              roomId={roomId}
+              room={room}
+              playerId={playerId}
+            />
+          </GameSessionBoundary>
         </div>
       );
     }
@@ -413,7 +416,7 @@ export function OnlineLobby({
         <h2>部屋番号：{roomId}</h2>
 
         <p className="online-message">
-          別端末で同じURLを開き、この部屋番号を入力してください。
+          別端末で、この部屋番号を入力してください。
         </p>
 
         <div className="online-player-list">

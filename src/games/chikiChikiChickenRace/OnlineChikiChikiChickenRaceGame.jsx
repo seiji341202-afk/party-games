@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { updateRoomState } from '../../firebase/roomApi';
+import { useGameSession } from '../../components/GameSessionContext';
 import './OnlineChikiChikiChickenRaceGame.css';
 
 const RULE_IMAGE_PATH = '/rules/chiki-chiki-chicken-race-1.png';
@@ -292,6 +293,14 @@ export function OnlineChikiChikiChickenRaceGame({
       status: 'game-selected',
     });
   }
+
+  useGameSession({
+    isSetup: phase === 'waiting',
+    isResult: phase === 'result',
+    onEnd: () => updateRoomState(roomId, { chikiChikiChickenRace: { ...gameData, phase: 'result' } }),
+    onReplaySame: startGame,
+    onReplaySettings: restartGame,
+  });
 
   if (!myPlayer) {
     return null;

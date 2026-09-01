@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { updateRoomState } from '../../firebase/roomApi';
+import { useGameSession } from '../../components/GameSessionContext';
 import {
   MATCHING_PAIRTRIS_ROUND_COUNT,
   matchingPairtrisTopics,
@@ -274,6 +275,14 @@ export function OnlineMatchingPairtrisGame({
       },
     });
   }
+
+  useGameSession({
+    isSetup: phase === 'waiting',
+    isResult: phase === 'final',
+    onEnd: () => updateRoomState(roomId, { matchingPairtris: { ...gameData, phase: 'final' } }),
+    onReplaySame: startGame,
+    onReplaySettings: restartGame,
+  });
 
   if (!myPlayer) {
     return null;

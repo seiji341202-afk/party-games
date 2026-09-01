@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 import { normalizeNames } from '../../utils/normalize';
 import './StoneBridgeGame.css';
 
@@ -260,6 +261,22 @@ export function StoneBridgeGame({
 
     startNextPlayer(nextPlayers, currentPosition);
   }
+
+  function endGameEarly() {
+    const ranking = getRanking(players);
+    const topScore = ranking[0]?.score ?? 0;
+    setWinnerNames(ranking.filter((player) => player.score === topScore).map((player) => player.name));
+    setMessage('ゲームを途中終了しました。');
+    setScreen('final');
+  }
+
+  useGameSession({
+    isSetup: screen === 'setup',
+    isResult: screen === 'final',
+    onEnd: endGameEarly,
+    onReplaySame: restartGame,
+    onReplaySettings: goToSetup,
+  });
 
   if (screen === 'setup') {
     return (

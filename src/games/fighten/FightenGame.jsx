@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 import { fightenQuestions } from './fightenQuestions';
 import './FightenGame.css';
 
@@ -520,6 +521,14 @@ export function FightenGame({
 
     setTurnResult(null);
   }
+
+  useGameSession({
+    isSetup: screen === 'setup' || screen === 'roundSelect',
+    isResult: screen === 'final',
+    onEnd: () => setScreen('final'),
+    onReplaySame: beginGame,
+    onReplaySettings: restartGame,
+  });
 
   if (screen === 'setup') {
     return (

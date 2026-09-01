@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import './FrontlineSevenGame.css';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 
 const SUITS = {
   heart: {
@@ -617,6 +618,20 @@ export function FrontlineSevenGame({ players: appPlayers = [] }) {
     setGameStarted(true);
     setShowTurnBanner(true);
   }
+
+  function endGameEarly() {
+    const winnerIndex = life[1] > life[0] ? 1 : 0;
+    setBattleResult((prev) => ({ ...(prev ?? {}), winnerName: playerNames[winnerIndex] }));
+    setPhase('gameover');
+  }
+
+  useGameSession({
+    isSetup: !gameStarted,
+    isResult: gameStarted && phase === 'gameover',
+    onEnd: endGameEarly,
+    onReplaySame: startGame,
+    onReplaySettings: () => setGameStarted(false),
+  });
 
   function toggleHandReveal(playerIndex) {
     setRevealedHands((prev) =>

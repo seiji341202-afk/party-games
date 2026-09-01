@@ -6,6 +6,7 @@ import {
   useState,
 } from 'react';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 import './PixelFarmGame.css';
 
 const BOARD_SIZE = 7;
@@ -949,6 +950,14 @@ export function PixelFarmGame({
 
     setScreen('play');
   }
+
+  useGameSession({
+    isSetup: screen === 'setup',
+    isResult: screen === 'result',
+    onEnd: () => setScreen('result'),
+    onReplaySame: startGame,
+    onReplaySettings: () => setScreen('setup'),
+  });
 
   function selectCrop(index) {
     if (gameFinished || boardIsFull) {

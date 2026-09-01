@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import './BluffmanPokerGame.css';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 import {
   normalizeNames,
   parseWholeNumber,
@@ -593,6 +594,25 @@ export function BluffmanPokerGame({ players: appPlayers = [], playerCount }) {
   const nextRound = () => {
     setGame((prev) => freshRound(prev));
   };
+
+  const endGameEarly = () => {
+    setGame((prev) => {
+      const topScore = Math.max(...prev.players.map((player) => player.score));
+      return {
+        ...prev,
+        winners: prev.players.filter((player) => player.score === topScore),
+        phase: 'finalResult',
+      };
+    });
+  };
+
+  useGameSession({
+    isSetup: game.phase === 'setup',
+    isResult: game.phase === 'finalResult',
+    onEnd: endGameEarly,
+    onReplaySame: restartGame,
+    onReplaySettings: goToSetup,
+  });
 
   if (game.phase === 'setup') {
     return (

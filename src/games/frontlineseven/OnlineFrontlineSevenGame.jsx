@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { updateRoomState } from '../../firebase/roomApi';
+import { useGameSession } from '../../components/GameSessionContext';
 import './FrontlineSevenGame.css';
 
 const SUITS = {
@@ -572,6 +573,29 @@ export function OnlineFrontlineSevenGame({
       </div>
     );
   }
+
+  const endGameEarly = () => {
+    const winnerIndex = life[1] > life[0] ? 1 : 0;
+    return updateRoomState(roomId, {
+      frontlineSeven: {
+        ...gameData,
+        battleResult: { ...(battleResult || {}), winnerName: playerNames[winnerIndex] },
+        phase: 'gameover',
+      },
+    });
+  };
+
+  const returnToSettings = () => updateRoomState(roomId, {
+    frontlineSeven: { ...gameData, phase: 'waiting' },
+  });
+
+  useGameSession({
+    isSetup: phase === 'waiting',
+    isResult: phase === 'gameover',
+    onEnd: endGameEarly,
+    onReplaySame: startGame,
+    onReplaySettings: returnToSettings,
+  });
 
   if (phase === 'waiting') {
     return (

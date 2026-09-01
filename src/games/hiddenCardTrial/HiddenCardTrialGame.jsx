@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import './HiddenCardTrialGame.css';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 import {
   buildDefaultNames,
   normalizeNames,
@@ -790,6 +791,27 @@ export function HiddenCardTrialGame({ players: appPlayers = [], playerCount }) {
       });
     });
   };
+
+  const endGameEarly = () => {
+    setGame((prev) => {
+      const finalWinners = getFinalWinners(prev.players);
+      return {
+        ...prev,
+        winner: finalWinners.length === 1 ? finalWinners[0] : null,
+        finalWinners,
+        finalRanking: buildFinalRanking(prev.players),
+        phase: 'finalResult',
+      };
+    });
+  };
+
+  useGameSession({
+    isSetup: game.phase === 'setup',
+    isResult: game.phase === 'finalResult',
+    onEnd: endGameEarly,
+    onReplaySame: restartGame,
+    onReplaySettings: goToSetup,
+  });
 
   if (game.phase === 'setup') {
     return (

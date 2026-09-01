@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import wordText from '../../data/words.txt?raw';
 import { updateRoomState } from '../../firebase/roomApi';
+import { useGameSession } from '../../components/GameSessionContext';
 import './KansouGoiGame.css';
 
 const RULE_IMAGE_PATH = '/rules/kansou-goi-1.png';
@@ -457,6 +458,18 @@ export function OnlineKansouGoiGame({
   if (!myPlayer) {
     return null;
   }
+
+  const returnToSettings = () => updateRoomState(roomId, {
+    kansouGoi: { ...gameData, phase: 'waiting' },
+  });
+
+  useGameSession({
+    isSetup: phase === 'waiting',
+    isResult: phase === 'result',
+    onEnd: () => updateRoomState(roomId, { kansouGoi: { ...gameData, phase: 'result' } }),
+    onReplaySame: startGame,
+    onReplaySettings: returnToSettings,
+  });
 
   if (phase === 'waiting') {
     return (

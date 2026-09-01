@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { updateRoomState } from '../../firebase/roomApi';
+import { useGameSession } from '../../components/GameSessionContext';
 import { getRandomCommonSenseEscapeQuestion } from './commonSenseEscapeQuestions';
 import './CommonSenseEscapeGame.css';
 
@@ -247,6 +248,14 @@ export function OnlineCommonSenseEscapeGame({
       },
     });
   }
+
+  useGameSession({
+    isSetup: phase === 'waiting',
+    isResult: phase === 'final',
+    onEnd: () => updateRoomState(roomId, { commonSenseEscape: { ...gameData, phase: 'final' } }),
+    onReplaySame: startGame,
+    onReplaySettings: restartGame,
+  });
 
   if (!myPlayer) {
     return null;

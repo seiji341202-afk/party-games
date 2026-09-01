@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 import { normalizeNames } from '../../utils/normalize';
 import {
   NICE_AUCTION_MIN_ROUNDS,
@@ -193,6 +194,14 @@ export function NiceAuctionGame({
     setLastMessage('');
     setRoundResult(null);
   }
+
+  useGameSession({
+    isSetup: phase === 'setup',
+    isResult: phase === 'final',
+    onEnd: () => setPhase('final'),
+    onReplaySame: startGame,
+    onReplaySettings: resetToSetup,
+  });
 
   function submitBid() {
     const nextPrice = Number(bidPrice);

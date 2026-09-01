@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import wordText from '../../data/words.txt?raw';
 import './KansouGoiGame.css';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 
 const NORMAL_LETTERS = [
   'あ','い','う','え','お',
@@ -438,6 +439,14 @@ export function KansouGoiGame({ players = [] }) {
     setMessage('単語を作ってください');
     setTurnTimeLeft(MULTI_TURN_TIME_LIMIT);
   }
+
+  useGameSession({
+    isSetup: screen === 'mode' || screen === 'setup',
+    isResult: isFinished,
+    onEnd: () => finishGame(usedWords, retiredPlayers),
+    onReplaySame: resetGame,
+    onReplaySettings: backToSetup,
+  });
 
   if (screen === 'mode') {
     return (

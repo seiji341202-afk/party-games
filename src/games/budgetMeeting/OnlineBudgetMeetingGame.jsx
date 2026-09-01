@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { updateRoomState } from '../../firebase/roomApi';
+import { useGameSession } from '../../components/GameSessionContext';
 import {
   BUDGET_MEETING_DEFAULT_ROUNDS,
   BUDGET_MEETING_TIMER_SECONDS,
@@ -255,6 +256,14 @@ export function OnlineBudgetMeetingGame({ roomId, room, playerId }) {
       result: null,
     });
   }
+
+  useGameSession({
+    isSetup: !game,
+    isResult: game?.phase === 'final',
+    onEnd: () => updateGame({ ...game, phase: 'final' }),
+    onReplaySame: handleStartGame,
+    onReplaySettings: handleResetGame,
+  });
 
   if (!game) {
     return (

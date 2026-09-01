@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { useGameSession } from '../../components/GameSessionContext';
 import './NumberCrossGame.css';
 
 const BOARD_SIZE = 5;
@@ -1021,6 +1022,25 @@ export function NumberCrossGame({
 
     setScreen('play');
   }
+
+  function endGameEarly() {
+    const counts = board.reduce((totals, stack) => {
+      const chip = getTopChip(stack);
+      if (chip?.owner === RED || chip?.owner === BLUE) totals[chip.owner] += 1;
+      return totals;
+    }, [0, 0]);
+    const winningPlayer = counts[BLUE] > counts[RED] ? BLUE : RED;
+    setWinner({ player: winningPlayer, type: 'color' });
+    setMessage(`ゲームを途中終了しました。配置数 ${counts[RED]} 対 ${counts[BLUE]} の結果です。`);
+  }
+
+  useGameSession({
+    isSetup: screen === 'mode',
+    isResult: Boolean(winner),
+    onEnd: endGameEarly,
+    onReplaySame: () => startGame(mode),
+    onReplaySettings: () => setScreen('mode'),
+  });
 
   function selectHandChip(value) {
     if (

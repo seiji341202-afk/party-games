@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { updateRoomState } from '../../firebase/roomApi';
+import { useGameSession } from '../../components/GameSessionContext';
 import {
   NICE_AUCTION_MIN_ROUNDS,
   NICE_AUCTION_MAX_ROUNDS,
@@ -430,6 +431,14 @@ export function OnlineNiceAuctionGame({
     setSetupRoundCount(7);
     setBidPrice('');
   }
+
+  useGameSession({
+    isSetup: phase === 'waiting',
+    isResult: phase === 'final',
+    onEnd: () => updateRoomState(roomId, { niceAuction: { ...gameData, phase: 'final' } }),
+    onReplaySame: startGame,
+    onReplaySettings: restartGame,
+  });
 
   if (!myPlayer) {
     return null;

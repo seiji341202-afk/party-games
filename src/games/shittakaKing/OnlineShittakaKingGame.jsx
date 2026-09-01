@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { updateRoomState } from '../../firebase/roomApi';
+import { useGameSession } from '../../components/GameSessionContext';
 import {
   SHITTAKA_KING_PRESENTATION_SECONDS,
   SHITTAKA_KING_QUESTION_TIMINGS,
@@ -262,6 +263,14 @@ export function OnlineShittakaKingGame({ roomId, room, playerId }) {
   async function handleResetGame() {
     await updateGame(null);
   }
+
+  useGameSession({
+    isSetup: !game,
+    isResult: game?.phase === 'final',
+    onEnd: () => updateGame({ ...game, phase: 'final' }),
+    onReplaySame: handleStartGame,
+    onReplaySettings: handleResetGame,
+  });
 
   if (!game) {
     return (

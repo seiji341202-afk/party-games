@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { updateRoomState } from '../../firebase/roomApi';
+import { useGameSession } from '../../components/GameSessionContext';
 import { rankingDraftTopics } from './rankingDraftTopics';
 import './RankingDraftGame.css';
 
@@ -345,6 +346,18 @@ export function OnlineRankingDraftGame({
   if (!myPlayer) {
     return null;
   }
+
+  const returnToSettings = () => updateRoomState(roomId, {
+    rankingDraft: { ...gameData, phase: 'waiting' },
+  });
+
+  useGameSession({
+    isSetup: phase === 'waiting',
+    isResult: phase === 'final',
+    onEnd: () => updateRoomState(roomId, { rankingDraft: { ...gameData, phase: 'final' } }),
+    onReplaySame: startGame,
+    onReplaySettings: returnToSettings,
+  });
 
   if (phase === 'waiting') {
     return (

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { updateRoomState } from '../../firebase/roomApi';
+import { useGameSession } from '../../components/GameSessionContext';
 import { majorityJackTopics } from './majorityJackTopics';
 import './MajorityJackGame.css';
 
@@ -329,6 +330,18 @@ export function OnlineMajorityJackGame({
   if (!myPlayer) {
     return null;
   }
+
+  const returnToSettings = () => updateRoomState(roomId, {
+    majorityJack: { ...gameData, phase: 'waiting' },
+  });
+
+  useGameSession({
+    isSetup: phase === 'waiting',
+    isResult: phase === 'final',
+    onEnd: () => updateRoomState(roomId, { majorityJack: { ...gameData, phase: 'final' } }),
+    onReplaySame: startGame,
+    onReplaySettings: returnToSettings,
+  });
 
   if (phase === 'waiting') {
     return (

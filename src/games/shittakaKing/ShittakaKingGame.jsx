@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 import {
   SHITTAKA_KING_PRESENTATION_SECONDS,
   SHITTAKA_KING_QUESTION_TIMINGS,
@@ -137,6 +138,14 @@ export function ShittakaKingGame({ players = [] }) {
     setVoterIndex(0);
     setRoundResult(null);
   }
+
+  useGameSession({
+    isSetup: screen === 'setup',
+    isResult: screen === 'final',
+    onEnd: () => setScreen('final'),
+    onReplaySame: startGame,
+    onReplaySettings: resetGame,
+  });
 
   function handleSelectActualStatus(status) {
     setActualStatus(status);

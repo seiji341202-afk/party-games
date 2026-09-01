@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import './ColorDetoxGame.css';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 import {
   buildDefaultNames,
   normalizeNames,
@@ -352,6 +353,14 @@ export function ColorDetoxGame({ players: appPlayers = [], playerCount }) {
     setSetupError('');
     setGame(freshGameState(playerNames, validation.colorCount));
   };
+
+  useGameSession({
+    isSetup: game.phase === 'setup',
+    isResult: game.phase === 'result',
+    onEnd: finishGame,
+    onReplaySame: restartGame,
+    onReplaySettings: goToSetup,
+  });
 
   if (game.phase === 'setup') {
     return (

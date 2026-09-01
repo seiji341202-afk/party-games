@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { updateRoomState } from '../../firebase/roomApi';
+import { useGameSession } from '../../components/GameSessionContext';
 import {
   BOMB_ONI_FIELD,
   BOMB_ONI_MAPS,
@@ -491,6 +492,18 @@ export function OnlineBombOniGame({ room, roomId, playerId }) {
     joystickRef.current.y = 0;
     setStickVisual({ x: 0, y: 0 });
   }
+
+  const returnToSettings = () => updateRoomState(roomId, {
+    bombOni: { ...gameData, phase: 'waiting' },
+  });
+
+  useGameSession({
+    isSetup: phase === 'waiting',
+    isResult: phase === 'final',
+    onEnd: () => updateRoomState(roomId, { bombOni: { ...gameData, phase: 'final' } }),
+    onReplaySame: startGame,
+    onReplaySettings: returnToSettings,
+  });
 
   if (phase === 'waiting') {
     return (

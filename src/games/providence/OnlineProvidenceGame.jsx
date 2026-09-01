@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { updateRoomState } from '../../firebase/roomApi';
+import { useGameSession } from '../../components/GameSessionContext';
 import './ProvidenceGame.css';
 
 const suits = ['♠', '♥', '♦', '♣'];
@@ -556,6 +557,24 @@ export function OnlineProvidenceGame({
   if (!myPlayer) {
     return null;
   }
+
+  const returnToSettings = () => updateRoomState(roomId, {
+    providence: { ...gameData, phase: 'waiting' },
+  });
+
+  useGameSession({
+    isSetup: phase === 'waiting',
+    isResult: phase === 'finalResult',
+    onEnd: () => updateRoomState(roomId, {
+      providence: {
+        ...gameData,
+        finalWinners: getFinalWinners(gamePlayers),
+        phase: 'finalResult',
+      },
+    }),
+    onReplaySame: startGame,
+    onReplaySettings: returnToSettings,
+  });
 
   if (phase === 'waiting') {
     return (

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { updateRoomState } from '../../firebase/roomApi';
+import { useGameSession } from '../../components/GameSessionContext';
 import {
   SUGOROKU_PARALELO_MAP_IMAGE,
   SUGOROKU_PARALELO_BOARD_SIZE,
@@ -475,6 +476,14 @@ export function OnlineSugorokuParaleloGame({ roomId, room, playerId }) {
   const sortedPlayers = useMemo(() => {
     return [...gamePlayers].sort((a, b) => (b.position || 0) - (a.position || 0));
   }, [gamePlayers]);
+
+  useGameSession({
+    isSetup: !game,
+    isResult: game?.phase === 'final',
+    onEnd: () => updateGame({ ...game, phase: 'final' }),
+    onReplaySame: handleStartGame,
+    onReplaySettings: handleResetGame,
+  });
 
   if (!game) {
     return (

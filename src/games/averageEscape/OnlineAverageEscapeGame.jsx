@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { updateRoomState } from '../../firebase/roomApi';
+import { useGameSession } from '../../components/GameSessionContext';
 import { averageEscapeTopics } from './averageEscapeTopics';
 import './AverageEscapeGame.css';
 
@@ -320,6 +321,18 @@ export function OnlineAverageEscapeGame({ roomId, room, playerId }) {
       </div>
     );
   }
+
+  const returnToSettings = () => updateRoomState(roomId, {
+    averageEscape: { ...gameData, phase: 'waiting' },
+  });
+
+  useGameSession({
+    isSetup: phase === 'waiting',
+    isResult: phase === 'final',
+    onEnd: () => updateRoomState(roomId, { averageEscape: { ...gameData, phase: 'final' } }),
+    onReplaySame: startGame,
+    onReplaySettings: returnToSettings,
+  });
 
   if (phase === 'waiting') {
     return (

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { updateRoomState } from '../../firebase/roomApi';
+import { useGameSession } from '../../components/GameSessionContext';
 import {
   ngWordThemes,
   ngWordCandidates,
@@ -245,6 +246,14 @@ export function OnlineNgWordGame({
       },
     });
   }
+
+  useGameSession({
+    isSetup: phase === 'waiting',
+    isResult: phase === 'final',
+    onEnd: () => updateRoomState(roomId, { ngWord: { ...gameData, phase: 'final' } }),
+    onReplaySame: startGame,
+    onReplaySettings: restartGame,
+  });
 
   if (!myPlayer) {
     return null;

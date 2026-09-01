@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { GameSessionBoundary } from './components/GameSessionContext';
 import { OnlineHome } from './online/OnlineHome';
 import { SwasantTroisGame } from './games/swasantTrois/SwasantTroisGame';
 import { ColorDetoxGame } from './games/colorDetox/ColorDetoxGame';
@@ -1384,11 +1385,13 @@ export default function App() {
                     key={`${selectedGame.id}-${playResetKey}-${gamePlayers.map((player) => player.name).join('-')}`}
                   >
                     {ActiveComponent ? (
-                      <ActiveComponent
-                        key={`${selectedGame.id}-${playResetKey}`}
-                        players={gamePlayers}
-                        playerCount={gamePlayers.length}
-                      />
+                      <GameSessionBoundary>
+                        <ActiveComponent
+                          key={`${selectedGame.id}-${playResetKey}`}
+                          players={gamePlayers}
+                          playerCount={gamePlayers.length}
+                        />
+                      </GameSessionBoundary>
                     ) : (
                       <DevelopmentGame title={selectedGame.title} />
                     )}

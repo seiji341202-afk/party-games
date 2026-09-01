@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import './AlterLineGame.css';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 
 const suits = ['♥', '♦', '♠', '♣'];
 const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -672,6 +673,22 @@ export function AlterLineGame({ players: appPlayers = [] }) {
     setShowTurnBanner(false);
     setSetupDone(false);
   }
+
+  function endGameEarly() {
+    setGame((prev) => {
+      if (!prev) return prev;
+      if (prev.mode === 'solo') return { ...prev, finished: true };
+      return { ...prev, winner: prev.scores[1] > prev.scores[0] ? 1 : 0 };
+    });
+  }
+
+  useGameSession({
+    isSetup: screen === 'menu',
+    isResult: Boolean(game && (game.finished || game.winner !== null)),
+    onEnd: endGameEarly,
+    onReplaySame: () => (isSolo ? startSolo() : startVersus(versusFirstPicker)),
+    onReplaySettings: resetToMenu,
+  });
 
   function dealNextCenterCards(prev) {
     let nextDeck = [...prev.deck];

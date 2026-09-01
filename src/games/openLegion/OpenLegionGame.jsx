@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import './OpenLegionGame.css';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 
 const suits = ['♥', '♦', '♠', '♣'];
 const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -355,6 +356,7 @@ export function OpenLegionGame({ players: appPlayers = [] }) {
   const [setupDone, setSetupDone] = useState(false);
 
   const [randomResult, setRandomResult] = useState('');
+  const [lastFirstPlayerMode, setLastFirstPlayerMode] = useState('random');
   const [game, setGame] = useState(() => ({
     phase: 'setup',
     players: [
@@ -409,6 +411,7 @@ export function OpenLegionGame({ players: appPlayers = [] }) {
   }
 
   function startGame(firstPlayerMode) {
+    setLastFirstPlayerMode(firstPlayerMode);
     let firstPlayer = 0;
 
     if (firstPlayerMode === 'player2') {
@@ -436,6 +439,21 @@ export function OpenLegionGame({ players: appPlayers = [] }) {
       setRandomResult('');
     }, 900);
   }
+
+  function endGameEarly() {
+    setGame((prev) => {
+      const occupied = prev.players.map((player) => player.board?.filter(Boolean).length ?? 0);
+      return { ...prev, winner: occupied[1] > occupied[0] ? 1 : 0 };
+    });
+  }
+
+  useGameSession({
+    isSetup,
+    isResult: !isSetup && winnerPlayer !== null,
+    onEnd: endGameEarly,
+    onReplaySame: () => startGame(lastFirstPlayerMode),
+    onReplaySettings: resetToSetup,
+  });
 
   function handlePass(playerId) {
     if (isSetup) return;

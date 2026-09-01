@@ -5,6 +5,7 @@ import {
   smartWerewolfQuestionSetsWithMix,
 } from './smartWerewolfQuestions';
 import { GameSetup } from '../../components/GameSetup';
+import { useGameSession } from '../../components/GameSessionContext';
 
 const minPlayers = 3;
 const maxPlayers = 10;
@@ -443,6 +444,24 @@ function SmartWerewolfGame({ players: appPlayers = [], playerCount }) {
         : createDefaultPlayers()
     );
   }
+
+  function endGameEarly() {
+    setResult({
+      minorityIds: minorityPlayerIds,
+      selectedIds: selectedSuspects,
+      isMajorityWin: false,
+    });
+    setRoundMessage('ゲームを途中終了しました。');
+    setScreen('result');
+  }
+
+  useGameSession({
+    isSetup: screen === 'setup',
+    isResult: screen === 'result',
+    onEnd: endGameEarly,
+    onReplaySame: () => startNewRound(),
+    onReplaySettings: resetGame,
+  });
 
   if (screen === 'setup') {
     return (

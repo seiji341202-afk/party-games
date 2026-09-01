@@ -542,7 +542,7 @@ export function OnlineSugorokuParaleloGame({ roomId, room, playerId }) {
 
     return (
       <div className="paralelo-game">
-        <section className="paralelo-card">
+        <section className="paralelo-card game-result-screen">
           <p className="paralelo-eyebrow">FINAL RESULT</p>
           <h2>最終結果</h2>
 

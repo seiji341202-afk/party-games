@@ -344,7 +344,7 @@ export function OnlineBibiBingoGame({ roomId, room, playerId }) {
 
     return (
       <div className="bibi-game">
-        <section className="bibi-card">
+        <section className="bibi-card game-result-screen">
           <p className="bibi-eyebrow">BINGO</p>
           <h2>ビンゴ！</h2>
 

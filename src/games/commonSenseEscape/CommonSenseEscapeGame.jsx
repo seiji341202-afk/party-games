@@ -501,7 +501,7 @@ function CommonSenseEscapeGame({
 
     return (
       <div className="common-sense-game game-stack">
-        <section className="screen-card cse-card cse-final-card">
+        <section className="screen-card cse-card cse-final-card game-result-screen">
           <p className="eyebrow">FINAL RESULT</p>
           <h2>最終結果</h2>
 

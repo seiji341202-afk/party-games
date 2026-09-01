@@ -1321,7 +1321,7 @@ export function FightenGame({
 
     return (
       <div className="game-stack fighten-game">
-        <section className="screen-card fighten-card fighten-final-card">
+        <section className="screen-card fighten-card fighten-final-card game-result-screen">
 
           <p className="eyebrow">
             FINAL RESULT

@@ -397,7 +397,7 @@ export function MajorityJackGame({
       )}
 
       {screen === 'final' && (
-        <div className="screen-card">
+        <div className="screen-card game-result-screen">
           <p className="eyebrow">FINAL RESULT</p>
 
           <h2>最終順位</h2>

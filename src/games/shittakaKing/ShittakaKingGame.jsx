@@ -583,7 +583,7 @@ export function ShittakaKingGame({ players = [] }) {
 
     return (
       <div className="shittaka-game">
-        <section className="shittaka-card final">
+        <section className="shittaka-card final game-result-screen">
           <p className="shittaka-eyebrow">FINAL RESULT</p>
           <h2>最終結果</h2>
 

@@ -458,7 +458,7 @@ export function OnlineNgWordGame({
 
     return (
       <div className="ng-word-game">
-        <section className="screen-card ng-word-card">
+        <section className="screen-card ng-word-card game-result-screen">
           <p className="eyebrow">FINAL RESULT</p>
           <h2>最終結果</h2>
 

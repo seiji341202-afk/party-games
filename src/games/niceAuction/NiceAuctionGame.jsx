@@ -560,7 +560,7 @@ export function NiceAuctionGame({
 
     return (
       <div className="nice-auction-game game-stack">
-        <section className="screen-card nice-auction-card nice-auction-final-card">
+        <section className="screen-card nice-auction-card nice-auction-final-card game-result-screen">
           <p className="eyebrow">FINAL RESULT</p>
           <h2>最終結果</h2>
 

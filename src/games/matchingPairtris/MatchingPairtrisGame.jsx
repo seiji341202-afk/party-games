@@ -378,7 +378,7 @@ export function MatchingPairtrisGame({
 
     return (
       <div className="matching-pairtris-game game-stack">
-        <section className="screen-card pairtris-card pairtris-final-card">
+        <section className="screen-card pairtris-card pairtris-final-card game-result-screen">
           <p className="eyebrow">FINAL RESULT</p>
           <h2>最終結果</h2>
 

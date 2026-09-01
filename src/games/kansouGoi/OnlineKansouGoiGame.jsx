@@ -642,7 +642,7 @@ export function OnlineKansouGoiGame({
 
   return (
     <div className="goi-kasou-game">
-      <section className="screen-card">
+      <section className="screen-card game-result-screen">
         <p className="eyebrow">RESULT</p>
 
         <h2>最終結果</h2>

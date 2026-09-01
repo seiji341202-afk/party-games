@@ -820,7 +820,7 @@ export function HiddenCardTrialGame({ players: appPlayers = [], playerCount }) {
   if (game.phase === 'finalResult') {
     return (
       <div className="game-stack hidden-card-trial-game">
-        <div className="screen-card result-card">
+        <div className="screen-card result-card game-result-screen">
           <p className="eyebrow">FINAL VERDICT</p>
           <h3>
             {game.finalWinners.length === 1

@@ -750,7 +750,7 @@ export function ProvidenceGame({ players: appPlayers = [], playerCount }) {
   if (game.phase === 'finalResult') {
     return (
       <div className="game-stack providence-game">
-        <div className="screen-card result-card">
+        <div className="screen-card result-card game-result-screen">
           <p className="eyebrow">FINAL RESULT</p>
 
           <h3>

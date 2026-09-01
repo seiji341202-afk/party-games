@@ -520,7 +520,7 @@ export function BudgetMeetingGame({ players = [] }) {
 
     return (
       <div className="budget-game">
-        <section className="budget-card">
+        <section className="budget-card game-result-screen">
           <p className="budget-eyebrow">FINAL RESULT</p>
           <h2>最終結果</h2>
 

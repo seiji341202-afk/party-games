@@ -256,6 +256,269 @@
   color: #cbd5e1;
 }
 
+/* ===== 全ゲーム共通：結果・順位発表 ===== */
+
+.game-result-screen {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: min(100%, 760px);
+  margin-inline: auto;
+  padding: clamp(20px, 5vw, 36px);
+  gap: clamp(16px, 3vw, 24px);
+  overflow: hidden;
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  border-radius: clamp(22px, 5vw, 32px);
+  background:
+    radial-gradient(circle at 50% -15%, rgba(251, 191, 36, 0.24), transparent 42%),
+    linear-gradient(160deg, rgba(30, 41, 59, 0.98), rgba(8, 15, 30, 0.98));
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.game-result-screen::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.045) 50%, transparent 75%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 12px);
+}
+
+.game-result-screen > :is(.eyebrow, [class$='-eyebrow']) {
+  justify-self: center;
+  width: fit-content;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.12);
+  color: #fde68a;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.game-result-screen > :is(h2, h3) {
+  margin: -4px 0 0;
+  color: #fff7d6;
+  font-size: clamp(1.65rem, 7vw, 2.65rem);
+  line-height: 1.18;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 5px 22px rgba(245, 158, 11, 0.22);
+}
+
+.game-result-screen > p:not([class]) {
+  max-width: 620px;
+  margin: -8px auto 0;
+  color: #cbd5e1;
+  text-align: center;
+}
+
+.game-result-screen :is(
+  [class$='-winner-box'],
+  .frontline-gameover
+) {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: 100%;
+  margin: 0;
+  padding: clamp(18px, 4vw, 28px);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at top, rgba(251, 191, 36, 0.22), transparent 58%),
+    rgba(120, 53, 15, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.game-result-screen :is([class$='-winner-box'], .frontline-gameover) > span {
+  color: #fde68a;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.game-result-screen :is([class$='-winner-box'], .frontline-gameover) > strong {
+  color: #fff;
+  font-size: clamp(1.4rem, 6vw, 2.2rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.game-result-screen :is(
+  [class$='-final-list'],
+  [class$='-score-list'],
+  [class$='-final-ranking'],
+  [class$='-score-grid'],
+  [class$='-player-grid'],
+  [class$='-credit-list'],
+  .ranking-list
+) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+}
+
+.game-result-screen :is(
+  [class$='-final-list'],
+  [class$='-score-list'],
+  [class$='-final-ranking'],
+  [class$='-score-grid'],
+  [class$='-player-grid'],
+  [class$='-credit-list'],
+  .ranking-list
+) > * {
+  display: flex;
+  min-width: 0;
+  min-height: 62px;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 13px 16px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 17px;
+  background: rgba(15, 23, 42, 0.72);
+  box-shadow: none;
+}
+
+.game-result-screen :is(
+  [class$='-final-list'],
+  [class$='-score-list'],
+  [class$='-final-ranking'],
+  [class$='-score-grid'],
+  [class$='-player-grid'],
+  [class$='-credit-list'],
+  .ranking-list
+) > :first-child {
+  border-color: rgba(251, 191, 36, 0.72);
+  background: linear-gradient(120deg, rgba(180, 83, 9, 0.34), rgba(30, 41, 59, 0.9));
+  box-shadow: 0 10px 28px rgba(245, 158, 11, 0.13);
+}
+
+.game-result-screen :is(
+  [class$='-final-list'],
+  [class$='-score-list'],
+  [class$='-final-ranking'],
+  [class$='-score-grid'],
+  [class$='-player-grid'],
+  [class$='-credit-list'],
+  .ranking-list
+) > :nth-child(2) {
+  border-color: rgba(203, 213, 225, 0.42);
+}
+
+.game-result-screen :is(
+  [class$='-final-list'],
+  [class$='-score-list'],
+  [class$='-final-ranking'],
+  [class$='-score-grid'],
+  [class$='-player-grid'],
+  [class$='-credit-list'],
+  .ranking-list
+) > :nth-child(3) {
+  border-color: rgba(251, 146, 60, 0.38);
+}
+
+.game-result-screen :is([class$='-score-grid'], [class$='-player-grid']) > :is(:first-child, :nth-child(2), :nth-child(3)) {
+  border-color: rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.72);
+  box-shadow: none;
+}
+
+.game-result-screen :is(
+  [class$='-final-list'],
+  [class$='-score-list'],
+  [class$='-final-ranking'],
+  [class$='-credit-list'],
+  .ranking-list
+) > .winner {
+  border-color: rgba(251, 191, 36, 0.72);
+  background: linear-gradient(120deg, rgba(180, 83, 9, 0.34), rgba(30, 41, 59, 0.9));
+}
+
+.game-result-screen :is(
+  [class$='-final-list'],
+  [class$='-score-list'],
+  [class$='-final-ranking'],
+  [class$='-score-grid'],
+  [class$='-player-grid'],
+  [class$='-credit-list'],
+  .ranking-list
+) > * > :first-child:nth-last-child(2),
+.game-result-screen :is(
+  [class$='-final-list'],
+  [class$='-score-list'],
+  [class$='-final-ranking'],
+  [class$='-score-grid'],
+  [class$='-player-grid'],
+  [class$='-credit-list'],
+  .ranking-list
+) > * > :nth-child(2):not(:last-child) {
+  flex: 1;
+  min-width: 0;
+}
+
+.game-result-screen :is(
+  [class$='-final-list'],
+  [class$='-score-list'],
+  [class$='-final-ranking'],
+  [class$='-score-grid'],
+  [class$='-player-grid'],
+  [class$='-credit-list'],
+  .ranking-list
+) > * > :last-child {
+  margin-left: auto;
+  color: #fde68a;
+  font-style: normal;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.game-result-screen .button-row,
+.game-result-screen > button {
+  width: 100%;
+  margin-top: 2px;
+}
+
+.game-result-screen .button-row > button,
+.game-result-screen > button {
+  min-height: 54px;
+}
+
+@media (max-width: 520px) {
+  .game-result-screen {
+    padding: 20px 14px;
+    border-radius: 24px;
+  }
+
+  .game-result-screen :is(
+    [class$='-final-list'],
+    [class$='-score-list'],
+    [class$='-final-ranking'],
+    [class$='-score-grid'],
+    [class$='-player-grid'],
+    [class$='-credit-list'],
+    .ranking-list
+  ) > * {
+    min-height: 56px;
+    gap: 8px;
+    padding: 11px 12px;
+    border-radius: 15px;
+    font-size: 0.88rem;
+  }
+}
+
 /* ===== 共通表示 ===== */
 
 .error-message {

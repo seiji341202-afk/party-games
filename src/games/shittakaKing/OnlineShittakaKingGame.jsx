@@ -581,7 +581,7 @@ export function OnlineShittakaKingGame({ roomId, room, playerId }) {
 
     return (
       <div className="online-shittaka-game">
-        <section className="online-shittaka-card">
+        <section className="online-shittaka-card game-result-screen">
           <p className="online-shittaka-eyebrow">FINAL RESULT</p>
           <h2>最終結果</h2>
 

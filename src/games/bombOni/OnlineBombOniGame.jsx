@@ -607,7 +607,7 @@ export function OnlineBombOniGame({ room, roomId, playerId }) {
 
     return (
       <div className="bomb-oni-game">
-        <section className="screen-card">
+        <section className="screen-card game-result-screen">
           <p className="eyebrow">FINAL RESULT</p>
 
           <h2>👑 {winner?.name} 勝利！</h2>

@@ -508,7 +508,7 @@ export function OnlineAverageEscapeGame({ roomId, room, playerId }) {
 
     return (
       <div className="average-escape-game">
-        <section className="screen-card">
+        <section className="screen-card game-result-screen">
           <p className="eyebrow">FINAL RESULT</p>
           <h2>最終順位</h2>
 

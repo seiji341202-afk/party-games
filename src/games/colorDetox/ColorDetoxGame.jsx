@@ -391,7 +391,7 @@ export function ColorDetoxGame({ players: appPlayers = [], playerCount }) {
       </div>
 
       {game.phase === 'result' ? (
-        <div className="screen-card result-card">
+        <div className="screen-card result-card game-result-screen">
           <p className="eyebrow">RESULT</p>
 
           <h3>

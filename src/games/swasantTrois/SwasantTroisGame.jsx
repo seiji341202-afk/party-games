@@ -850,7 +850,7 @@ export function SwasantTroisGame({ players: appPlayers = [], playerCount }) {
           )}
         </div>
       ) : (
-        <div className="screen-card result-card">
+        <div className="screen-card result-card game-result-screen">
           <p className="eyebrow">RESULT</p>
           <h3>順位発表</h3>
 

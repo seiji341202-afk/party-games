@@ -793,7 +793,7 @@ export function OnlineNiceAuctionGame({
 
     return (
       <div className="online-nice-auction-game">
-        <section className="screen-card online-nice-auction-card online-nice-auction-final-card">
+        <section className="screen-card online-nice-auction-card online-nice-auction-final-card game-result-screen">
           <p className="eyebrow">FINAL RESULT</p>
           <h2>最終結果</h2>
 

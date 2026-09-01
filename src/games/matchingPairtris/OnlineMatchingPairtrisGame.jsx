@@ -481,7 +481,7 @@ export function OnlineMatchingPairtrisGame({
 
     return (
       <div className="online-pairtris-game">
-        <section className="screen-card online-pairtris-card online-pairtris-final-card">
+        <section className="screen-card online-pairtris-card online-pairtris-final-card game-result-screen">
           <p className="eyebrow">FINAL RESULT</p>
           <h2>最終結果</h2>
 

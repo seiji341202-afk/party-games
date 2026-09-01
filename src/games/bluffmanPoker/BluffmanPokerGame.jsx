@@ -612,7 +612,7 @@ export function BluffmanPokerGame({ players: appPlayers = [], playerCount }) {
   if (game.phase === 'finalResult') {
     return (
       <div className="game-stack bluffman-poker-game">
-        <div className="screen-card result-card">
+        <div className="screen-card result-card game-result-screen">
           <p className="eyebrow">FINAL RESULT</p>
           <h3>
             {game.winners.length === 1

@@ -595,7 +595,7 @@ export function OnlineMajorityJackGame({
 
     return (
       <div className="majority-jack-game">
-        <section className="screen-card">
+        <section className="screen-card game-result-screen">
           <p className="eyebrow">FINAL RESULT</p>
 
           <h2>最終順位</h2>

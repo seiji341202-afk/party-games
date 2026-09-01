@@ -474,7 +474,7 @@ export function OnlineBudgetMeetingGame({ roomId, room, playerId }) {
 
     return (
       <div className="online-budget-game">
-        <section className="online-budget-card">
+        <section className="online-budget-card game-result-screen">
           <p className="online-budget-eyebrow">FINAL RESULT</p>
           <h2>最終結果</h2>
 

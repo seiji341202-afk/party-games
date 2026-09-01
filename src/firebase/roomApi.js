@@ -1,16 +1,23 @@
 import {
   ref,
-  set,
   update,
   onValue,
   get,
-  remove,
+  runTransaction,
+  onDisconnect,
 } from 'firebase/database';
 
 import { db } from './firebase';
 
 export async function createRoom(roomId, initialData) {
-  await set(ref(db, `rooms/${roomId}`), initialData);
+  const result = await runTransaction(ref(db, `rooms/${roomId}`), (currentRoom) => {
+    if (currentRoom !== null) return undefined;
+    return initialData;
+  });
+
+  if (!result.committed) {
+    throw new Error('部屋番号が重複しました。もう一度お試しください');
+  }
 }
 
 export async function getRoom(roomId) {
@@ -20,59 +27,132 @@ export async function getRoom(roomId) {
 
 export async function joinRoom(roomId, player) {
   const roomRef = ref(db, `rooms/${roomId}`);
-  const roomSnapshot = await get(roomRef);
-  const room = roomSnapshot.val();
+  let failureMessage = '';
 
-  if (!room) {
-    throw new Error('存在しない部屋番号です');
-  }
+  const result = await runTransaction(roomRef, (room) => {
+    if (!room) {
+      failureMessage = '存在しない部屋番号です';
+      return undefined;
+    }
 
-  if (!room.hostId) {
-    throw new Error('ホストがいない部屋です');
-  }
+    if (!room.hostId) {
+      failureMessage = 'ホストがいない部屋です';
+      return undefined;
+    }
 
-  const currentPlayers = room.players || [];
+    const disconnectedPlayers = room.disconnectedPlayers || {};
+    const currentPlayers = (room.players || []).filter(
+      (currentPlayer) => currentPlayer && !disconnectedPlayers[currentPlayer.id],
+    );
+    const filteredPlayers = currentPlayers.filter(
+      (currentPlayer) => currentPlayer.id !== player.id,
+    );
 
-  const filteredPlayers = currentPlayers.filter(
-    (currentPlayer) => currentPlayer.id !== player.id,
-  );
-
-  await update(roomRef, {
-    players: [...filteredPlayers, player],
+    return {
+      ...room,
+      players: [...filteredPlayers, player],
+      disconnectedPlayers: {
+        ...disconnectedPlayers,
+        [player.id]: null,
+      },
+    };
   });
+
+  if (!result.committed) {
+    throw new Error(failureMessage || '部屋への参加に失敗しました');
+  }
+}
+
+export async function armDisconnectCleanup(roomId, playerId, isHost) {
+  const disconnectRef = isHost
+    ? ref(db, `rooms/${roomId}`)
+    : ref(db, `rooms/${roomId}/disconnectedPlayers/${playerId}`);
+  const operation = onDisconnect(disconnectRef);
+
+  if (isHost) {
+    await operation.remove();
+  } else {
+    await operation.set(true);
+  }
+
+  return operation;
+}
+
+export async function cancelDisconnectCleanup(operation) {
+  if (operation) await operation.cancel();
 }
 
 export async function leaveRoom(roomId, playerId) {
   const roomRef = ref(db, `rooms/${roomId}`);
-  const roomSnapshot = await get(roomRef);
-  const room = roomSnapshot.val();
 
-  if (!room) return;
+  await runTransaction(roomRef, (room) => {
+    if (!room) return null;
 
-  const currentPlayers = room.players || [];
+    const disconnectedPlayers = room.disconnectedPlayers || {};
+    const nextPlayers = (room.players || []).filter(
+      (player) => player && player.id !== playerId && !disconnectedPlayers[player.id],
+    );
 
-  const nextPlayers = currentPlayers.filter(
-    (player) => player.id !== playerId,
-  );
+    if (room.hostId === playerId || nextPlayers.length === 0) {
+      return null;
+    }
 
-  if (room.hostId === playerId || nextPlayers.length === 0) {
-    await remove(roomRef);
-    return;
-  }
-
-  await update(roomRef, {
-    players: nextPlayers,
+    return {
+      ...room,
+      players: nextPlayers,
+      disconnectedPlayers: {
+        ...disconnectedPlayers,
+        [playerId]: null,
+      },
+    };
   });
 }
 
+function flattenUpdate(value, prefix = '', result = {}) {
+  if (
+    value !== null
+    && typeof value === 'object'
+    && !Array.isArray(value)
+  ) {
+    const entries = Object.entries(value);
+
+    if (entries.length === 0 && prefix) {
+      result[prefix] = null;
+      return result;
+    }
+
+    entries.forEach(([key, childValue]) => {
+      flattenUpdate(childValue, prefix ? `${prefix}/${key}` : key, result);
+    });
+
+    return result;
+  }
+
+  if (prefix) result[prefix] = value;
+  return result;
+}
+
 export async function updateRoomState(roomId, data) {
-  await update(ref(db, `rooms/${roomId}`), data);
+  await update(ref(db, `rooms/${roomId}`), flattenUpdate(data));
 }
 
 export function listenRoom(roomId, callback) {
   const roomRef = ref(db, `rooms/${roomId}`);
 
   return onValue(roomRef, (snapshot) => {
-    callback(snapshot.val());
+    const room = snapshot.val();
+
+    if (!room) {
+      callback(null);
+      return;
+    }
+
+    const disconnectedPlayers = room.disconnectedPlayers || {};
+    callback({
+      ...room,
+      players: (room.players || []).filter(
+        (player) => player && !disconnectedPlayers[player.id],
+      ),
+    });
   });
 }

@@ -1,5 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
-import { createRoom, joinRoom, leaveRoom, listenRoom, updateRoomState } from '../firebase/roomApi';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  armDisconnectCleanup,
+  cancelDisconnectCleanup,
+  createRoom,
+  joinRoom,
+  leaveRoom,
+  listenRoom,
+  updateRoomState,
+} from '../firebase/roomApi';
 import { OnlineAverageEscapeGame } from '../games/averageEscape/OnlineAverageEscapeGame';
 import { OnlineMajorityJackGame } from '../games/majorityJack/OnlineMajorityJackGame';
 import { OnlineRankingDraftGame } from '../games/rankingDraft/OnlineRankingDraftGame';
@@ -61,8 +69,10 @@ export function OnlineLobby({
   const [playerId, setPlayerId] = useState(() => createPlayerId());
   const [room, setRoom] = useState(null);
   const [message, setMessage] = useState('');
+  const disconnectOperationRef = useRef(null);
 
   const playerTotal = room?.players?.length || 0;
+  const isHost = room?.hostId === playerId;
 
   const sortedOnlineGames = useMemo(() => {
     return [...onlineGames]
@@ -98,7 +108,6 @@ export function OnlineLobby({
     try {
       setMessage('部屋を作成中...');
 
-      const nextRoomId = createRoomId();
       const nextPlayerId = createPlayerId();
 
       const hostPlayer = {
@@ -108,18 +117,43 @@ export function OnlineLobby({
         joinedAt: Date.now(),
       };
 
-      await createRoom(nextRoomId, {
-        roomId: nextRoomId,
-        game: null,
-        status: 'waiting',
-        hostId: nextPlayerId,
-        players: [hostPlayer],
-        createdAt: Date.now(),
-        state: {
-          text: '部屋を作成しました',
-          count: 0,
-        },
-      });
+      let nextRoomId = '';
+      let lastError = null;
+
+      for (let attempt = 0; attempt < 5; attempt += 1) {
+        nextRoomId = createRoomId();
+
+        try {
+          await createRoom(nextRoomId, {
+            roomId: nextRoomId,
+            game: null,
+            status: 'waiting',
+            hostId: nextPlayerId,
+            players: [hostPlayer],
+            createdAt: Date.now(),
+            state: {
+              text: '部屋を作成しました',
+              count: 0,
+            },
+          });
+          lastError = null;
+          break;
+        } catch (error) {
+          lastError = error;
+        }
+      }
+
+      if (lastError) throw lastError;
+
+      try {
+        disconnectOperationRef.current = await armDisconnectCleanup(
+          nextRoomId,
+          nextPlayerId,
+          true,
+        );
+      } catch (disconnectError) {
+        console.warn('切断時の部屋削除を登録できませんでした', disconnectError);
+      }
 
       setPlayerId(nextPlayerId);
       setRoomId(nextRoomId);
@@ -152,6 +186,16 @@ export function OnlineLobby({
         joinedAt: Date.now(),
       });
 
+      try {
+        disconnectOperationRef.current = await armDisconnectCleanup(
+          targetRoomId,
+          nextPlayerId,
+          false,
+        );
+      } catch (disconnectError) {
+        console.warn('切断時の退出処理を登録できませんでした', disconnectError);
+      }
+
       setPlayerId(nextPlayerId);
       setRoomId(targetRoomId);
       setMode('room');
@@ -163,6 +207,13 @@ export function OnlineLobby({
   }
 
   async function handleLeaveRoom() {
+    try {
+      await cancelDisconnectCleanup(disconnectOperationRef.current);
+    } catch (disconnectError) {
+      console.warn('切断時処理の解除に失敗しました', disconnectError);
+    }
+    disconnectOperationRef.current = null;
+
     if (roomId && playerId) {
       await leaveRoom(roomId, playerId);
     }
@@ -174,6 +225,13 @@ export function OnlineLobby({
   }
 
   async function handleBackToPlayStyle() {
+    try {
+      await cancelDisconnectCleanup(disconnectOperationRef.current);
+    } catch (disconnectError) {
+      console.warn('切断時処理の解除に失敗しました', disconnectError);
+    }
+    disconnectOperationRef.current = null;
+
     if (roomId && playerId) {
       await leaveRoom(roomId, playerId);
     }
@@ -189,7 +247,7 @@ export function OnlineLobby({
   }
 
   async function handleTestUpdate() {
-    if (!roomId || !room) return;
+    if (!roomId || !room || !isHost) return;
 
     await updateRoomState(roomId, {
       state: {
@@ -202,7 +260,7 @@ export function OnlineLobby({
   }
 
   async function handleSelectOnlineGame(game) {
-    if (!roomId || !game.playable) return;
+    if (!roomId || !game.playable || !isHost) return;
 
     await updateRoomState(roomId, {
       game: game.id,
@@ -217,7 +275,7 @@ export function OnlineLobby({
   }
 
   async function handleBackToRoomGameList() {
-    if (!roomId) return;
+    if (!roomId || !isHost) return;
 
     await updateRoomState(roomId, {
       game: null,
@@ -327,13 +385,15 @@ export function OnlineLobby({
       return (
         <div className="online-lobby">
           <section className="screen-card online-card">
-            <button
-              type="button"
-              className="secondary-btn"
-              onClick={handleBackToRoomGameList}
-            >
-              同じ部屋のゲーム一覧へ戻る
-            </button>
+            {isHost ? (
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={handleBackToRoomGameList}
+              >
+                同じ部屋のゲーム一覧へ戻る
+              </button>
+            ) : null}
           </section>
 
           <OnlineGameComponent
@@ -382,7 +442,7 @@ export function OnlineLobby({
                   "online-game-card",
                   !game.playable ? "disabled" : "",
                 ].join(" ")}
-                disabled={!game.playable}
+                disabled={!game.playable || !isHost}
                 onClick={() => handleSelectOnlineGame(game)}
               >
 

@@ -598,9 +598,22 @@
   }
 
   .home-game-grid.cols-4 .home-game-tile {
-    min-height: 102px;
-    padding: 6px;
+    min-height: 112px;
+    padding: 7px;
     border-radius: 16px;
+  }
+
+  .home-game-grid.cols-4 .home-game-icon-card {
+    font-size: 0.82rem;
+  }
+
+  .home-game-grid.cols-4 .home-game-tile strong {
+    font-size: 0.68rem;
+  }
+
+  .home-game-grid.cols-4 .home-game-tile small,
+  .home-game-grid.cols-4 .home-game-tile em {
+    font-size: 0.58rem;
   }
 }
 
@@ -640,19 +653,20 @@
   }
 
   .home-game-grid.cols-4 .home-game-tile {
-    min-height: 96px;
-    padding: 5px;
+    min-height: 106px;
+    padding: 6px;
     border-radius: 14px;
-    gap: 5px;
+    gap: 6px;
   }
 
   .home-game-grid.cols-4 .home-game-icon-card {
     border-radius: 11px;
-    font-size: 0.68rem;
+    font-size: 0.74rem;
   }
 
   .home-game-grid.cols-4 .home-game-tile strong {
-    font-size: 0.56rem;
+    font-size: 0.66rem;
+    line-height: 1.25;
   }
 
   .home-game-grid.cols-4 .home-game-tile small {
@@ -660,8 +674,8 @@
   }
 
   .home-game-grid.cols-4 .home-game-tile em {
-    font-size: 0.48rem;
-    padding: 2px 5px;
+    font-size: 0.58rem;
+    padding: 3px 6px;
   }
 
   .home-side-menu {
